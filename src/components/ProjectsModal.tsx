@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ExternalLink, Activity, FolderGit2, ArrowUpRight } from 'lucide-react';
+import { X, Activity, FolderGit2, ArrowUpRight } from 'lucide-react';
 
 export interface ProjectItem {
   id: string;
@@ -45,73 +45,69 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
           }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl sm:rounded-2xl border border-zinc-800 bg-zinc-950/95 backdrop-blur-2xl shadow-2xl p-4 sm:p-7 space-y-4 sm:space-y-6"
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl p-5 sm:p-7 space-y-6"
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3 sm:pb-4 gap-3">
-              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-zinc-700 bg-zinc-900 flex items-center justify-center text-white shrink-0">
-                  <FolderGit2 className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="flex items-center justify-between border-b border-zinc-900 pb-4 gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white shrink-0">
+                  <FolderGit2 className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-bold text-white tracking-tight truncate">Proyectos de {collaboratorName}</h3>
-                  <p className="text-[11px] sm:text-xs text-zinc-400 font-mono truncate">Iniciativas y plataformas asociadas</p>
+                  <h3 className="text-base font-bold text-white tracking-tight truncate">
+                    Proyectos de {collaboratorName}
+                  </h3>
+                  <p className="text-xs text-zinc-400 truncate">
+                    Iniciativas y plataformas asociadas
+                  </p>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={onClose}
-                className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-zinc-800 hover:border-zinc-600 bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-full border border-zinc-800 hover:border-zinc-500 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="Cerrar ventana"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* List of Projects */}
-            <div className="space-y-3">
+            <div className="divide-y divide-zinc-900 border border-zinc-800 rounded-xl bg-black/60">
               {projects.map((project) => (
-                <div
-                  key={project.id}
-                  className="p-3.5 sm:p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/70 hover:border-zinc-700 backdrop-blur-md transition-all space-y-3 group"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white shrink-0 mt-0.5">
-                        <Activity className="w-4 h-4" />
+                <div key={project.id} className="p-4 sm:p-5 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white shrink-0 mt-0.5">
+                      <Activity className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <h4 className="font-bold text-white text-sm">{project.name}</h4>
+                        {project.tag && (
+                          <span className="text-xs text-zinc-500">· {project.tag}</span>
+                        )}
                       </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="font-bold text-white text-sm">{project.name}</h4>
-                          {project.tag && (
-                            <span className="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded border border-zinc-700 text-zinc-300 bg-zinc-800 shrink-0">
-                              {project.tag}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                          {project.description}
-                        </p>
-                      </div>
+                      <p className="text-xs text-zinc-400 leading-relaxed">
+                        {project.description}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-zinc-900/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-                    <span className="text-[10px] sm:text-[11px] font-mono text-zinc-500">
-                      {project.status || 'Proyecto Activo'}
+                  <div className="flex items-center justify-between gap-3 pl-11">
+                    <span className="text-xs font-mono text-zinc-500">
+                      {project.status || 'Activo'}
                     </span>
 
                     <a
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold font-mono transition-colors shadow-sm w-full sm:w-auto"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full bg-white hover:bg-zinc-200 text-black text-xs font-bold transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Ir al Proyecto</span>
+                      <span>Abrir enlace</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -119,12 +115,12 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
               ))}
             </div>
 
-            {/* Modal Footer */}
-            <div className="pt-2 border-t border-zinc-900 flex items-center justify-between text-xs text-zinc-500 font-mono">
-              <span className="text-[10px] sm:text-xs">SismosMex · DQuake-Project</span>
+            <div className="pt-2 flex items-center justify-between text-xs text-zinc-500">
+              <span>SismosMex · Dualghost-Projects</span>
               <button
+                type="button"
                 onClick={onClose}
-                className="px-4 py-2 min-h-[36px] rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors cursor-pointer text-xs"
+                className="px-4 py-2 min-h-[38px] rounded-full border border-zinc-800 hover:border-zinc-500 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer text-xs font-medium"
               >
                 Cerrar
               </button>

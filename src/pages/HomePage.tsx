@@ -1,312 +1,564 @@
-import React from 'react';
-import { 
-  Radio, 
-  ExternalLink, 
-  ChevronRight, 
-  Layers, 
-  Wifi, 
-  Cpu, 
-  Check, 
-  ShieldCheck 
+import React, { useState } from 'react';
+import {
+  Radio,
+  ExternalLink,
+  ChevronRight,
+  Layers,
+  Wifi,
+  Cpu,
+  Check,
+  ShieldCheck,
+  ArrowUpRight,
+  Activity,
+  Gauge,
+  Clock
 } from 'lucide-react';
+import heroMapImg from '../assets/monitor-map.png';
 import { SimulacroSection } from '../components/SimulacroSection';
+import type { AppRoute } from '../App';
 
 interface HomePageProps {
-  onNavigateToCredits: () => void;
-  onNavigateToCollaborators: () => void;
+  onNavigate: (route: AppRoute) => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({
-  onNavigateToCredits,
-  onNavigateToCollaborators
-}) => {
+interface CapabilityTab {
+  id: string;
+  index: string;
+  category: string;
+  title: string;
+  summary: string;
+  details: string;
+  metrics: { label: string; value: string }[];
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const CAPABILITY_TABS: CapabilityTab[] = [
+  {
+    id: 'deteccion',
+    index: '01.',
+    category: 'Detección',
+    title: 'Registro Inmediato',
+    summary:
+      'Visualización de la señal en el momento en que las ondas elásticas alcanzan las estaciones.',
+    details:
+      'Recepción continua de señales geofónicas y acelerométricas en vivo desde estaciones distribuidas en territorio nacional para observar perturbaciones telúricas al instante.',
+    metrics: [
+      { label: 'Flujo de señal', value: 'SeedLink / WebSockets' },
+      { label: 'Latencia de red', value: '< 200 ms' },
+      { label: 'Disponibilidad', value: 'Continua 24/7' }
+    ],
+    icon: Activity
+  },
+  {
+    id: 'intensidad',
+    index: '02.',
+    category: 'Intensidad',
+    title: 'Escala Mercalli',
+    summary:
+      'Estimación de intensidad instrumental preliminar (I a X) asociada a la magnitud y profundidad.',
+    details:
+      'Correlación automática de aceleración pico del terreno (PGA) y velocidad (PGV) registradas por sensores cercanos para estimar la intensidad instrumental en la escala MMI.',
+    metrics: [
+      { label: 'Escala aplicada', value: 'Mercalli Modificada (I–X)' },
+      { label: 'Parámetros', value: 'PGA · PGV · Profundidad' },
+      { label: 'Representación', value: 'Mapa interactivo en vivo' }
+    ],
+    icon: Gauge
+  },
+  {
+    id: 'cronologia',
+    index: '03.',
+    category: 'Cronología',
+    title: 'Historial Sísmico',
+    summary:
+      'Relación de los eventos telúricos más recientes reportados en el territorio nacional.',
+    details:
+      'Integración directa de los reportes preliminares y revisados del Servicio Sismológico Nacional (UNAM) con coordenadas epicentrales, profundidad hipocentral y magnitud oficial.',
+    metrics: [
+      { label: 'Fuente oficial', value: 'SSN · Instituto de Geofísica UNAM' },
+      { label: 'Validación', value: 'Magnitud Local y de Momento' },
+      { label: 'Cobertura', value: 'República Mexicana' }
+    ],
+    icon: Clock
+  },
+  {
+    id: 'telemetria',
+    index: '04.',
+    category: 'Telemetría',
+    title: 'Estado de Sensores',
+    summary:
+      'Monitoreo continuo de la disponibilidad de enlace y latencia de cada nodo sismológico.',
+    details:
+      'Supervisión en tiempo real de la conectividad de estaciones ciudadanas Raspberry Shake (geófonos 4.5 Hz y acelerómetros triaxiales) conectadas a la plataforma.',
+    metrics: [
+      { label: 'Instrumentación', value: 'Raspberry Shake 1D / 3D / 4D' },
+      { label: 'Protocolos', value: 'Estándares abiertos de telemetría' },
+      { label: 'Acceso', value: 'Público y sin restricciones' }
+    ],
+    icon: Radio
+  }
+];
+
+export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const [activeTabId, setActiveTabId] = useState<string>(CAPABILITY_TABS[0].id);
+  const activeTab =
+    CAPABILITY_TABS.find((t) => t.id === activeTabId) || CAPABILITY_TABS[0];
+  const ActiveIcon = activeTab.icon;
+
+  const handleRouteClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(route);
+  };
+
   return (
-    <div className="space-y-12 sm:space-y-16 md:space-y-20 animate-in fade-in duration-200">
-      
-      {/* Sección Prioritaria: Segundo Simulacro Nacional con imagen, contador y modal */}
+    <div className="space-y-16 sm:space-y-20 md:space-y-24">
       <SimulacroSection />
 
-      {/* Hero Section (Formal Presentation) */}
-      <section id="hero" className="space-y-4 sm:space-y-6 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded border border-zinc-800 bg-zinc-900/60 backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-wider text-zinc-300">
-          <Radio className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-          <span>SISTEMA PÚBLICO DE INFORMACIÓN SÍSMICA</span>
+      {/* HERO PRINCIPAL — Estilo Cloudflare en negro y blanco con mapa sísmico en blur */}
+      <section
+        id="hero"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex flex-col justify-between items-center text-center px-5 sm:px-10 md:px-16 pt-16 pb-10 sm:pt-24 sm:pb-12 shadow-2xl"
+      >
+        {/* Capa 1: Foto del mapa sísmico claramente visible con blur suave */}
+        <img
+          src={heroMapImg}
+          alt="Mapa sísmico en tiempo real de México en SismosMex"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center blur-[3px] scale-[1.03] brightness-125 contrast-115 saturate-125 pointer-events-none select-none"
+        />
+
+        {/* Capa 2: Velo radial ligero solo detrás del texto para preservar el mapa visible */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_66%_56%_at_50%_46%,rgba(0,0,0,0.74)_0%,rgba(0,0,0,0.28)_64%,rgba(0,0,0,0.44)_100%)] pointer-events-none"
+        />
+
+        {/* Capa 3: Trama sutil de puntos (halftone Cloudflare) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hero-dot-matrix opacity-40 pointer-events-none"
+        />
+
+        {/* Borde interior sutil */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-2xl sm:rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none"
+        />
+
+        {/* Bloque central de título y descripción */}
+        <div className="relative z-10 max-w-4xl mx-auto my-auto flex flex-col items-center space-y-5">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono tracking-wide text-zinc-200 drop-shadow">
+            <span className="text-white font-bold">Sistema Público de Información Sísmica</span>
+            <span aria-hidden="true" className="text-zinc-500">·</span>
+            <span className="text-zinc-300">Dualghost-Projects</span>
+          </div>
+
+          <h1
+            className="font-bold tracking-tight text-white leading-[1.06] text-balance drop-shadow-[0_2px_18px_rgba(0,0,0,0.75)]"
+            style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.85rem)' }}
+          >
+            Monitoreo Sísmico en Tiempo Real para México
+          </h1>
+
+          <p className="text-sm sm:text-base md:text-lg text-zinc-100 max-w-2xl leading-relaxed font-normal drop-shadow-[0_1px_12px_rgba(0,0,0,0.75)]">
+            SismosMex es una plataforma web pública que integra el flujo continuo de estaciones ciudadanas{' '}
+            <span className="text-white font-bold">Raspberry Shake</span> con los reportes oficiales del{' '}
+            <span className="text-white font-bold">Servicio Sismológico Nacional (SSN)</span>.
+          </p>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Monitoreo Sísmico en Tiempo Real para México
-        </h1>
-
-        <p className="text-sm sm:text-base md:text-lg text-zinc-400 font-normal leading-relaxed">
-          SismosMex es una plataforma web pública orientada a la visualización y reporte continuo de la sismicidad en México. Integra el flujo de datos de estaciones ciudadanas de la red <span className="text-white font-semibold">Raspberry Shake</span> con la información oficial del <span className="text-white font-semibold">Servicio Sismológico Nacional (SSN)</span>.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+        {/* Botón CTA anclado en la base central */}
+        <div className="relative z-10 pt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
           <a
             id="hero-open-monitor-btn"
             href="https://m.sismosmex.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all duration-150 shadow-md w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-colors duration-150 shadow-xl w-full sm:w-auto whitespace-nowrap"
           >
             <span>Abrir Monitor Sísmico</span>
             <ExternalLink className="w-4 h-4" />
           </a>
 
           <a
-            href="#red-de-estaciones"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[44px] rounded-lg border border-zinc-800 hover:border-zinc-600 bg-zinc-900/50 hover:bg-zinc-900 text-zinc-300 hover:text-white font-medium text-sm transition-all duration-150 backdrop-blur-md w-full sm:w-auto"
+            href="/red-de-estaciones"
+            onClick={(e) => handleRouteClick(e, '/red-de-estaciones')}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full border border-zinc-600 hover:border-white bg-black/75 hover:bg-zinc-900 text-zinc-100 hover:text-white font-medium text-sm transition-colors duration-150 backdrop-blur-md w-full sm:w-auto whitespace-nowrap"
           >
             <span>Información de la Red</span>
-            <ChevronRight className="w-4 h-4 text-zinc-400" />
+            <ChevronRight className="w-4 h-4 text-zinc-300" />
           </a>
         </div>
       </section>
 
-      {/* Section: Propósito y Descripción Formal */}
-      <section id="sobre-el-proyecto" className="space-y-6">
-        <div className="border-b border-zinc-800 pb-3">
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Propósito de SismosMex
-          </h2>
+      {/* TIRA DE TELEMETRÍA Y ALCANCE */}
+      <section aria-label="Resumen operativo de la red">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
+          <div className="p-5 sm:p-6 space-y-1">
+            <div className="text-xs font-mono text-zinc-400">Transmisión</div>
+            <div className="text-lg font-bold text-white tabular-nums">Tiempo Real</div>
+            <div className="text-xs text-zinc-400">Protocolo SeedLink · Latencia &lt; 200 ms</div>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-1">
+            <div className="text-xs font-mono text-zinc-400">Arquitectura</div>
+            <div className="text-lg font-bold text-white tabular-nums">2 Redes Integradas</div>
+            <div className="text-xs text-zinc-400">Raspberry Shake + SSN UNAM</div>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-1">
+            <div className="text-xs font-mono text-zinc-400">Intensidad</div>
+            <div className="text-lg font-bold text-white tabular-nums">Escala MMI (I–X)</div>
+            <div className="text-xs text-zinc-400">Estimación instrumental preliminar</div>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-1">
+            <div className="text-xs font-mono text-zinc-400">Disponibilidad</div>
+            <div className="text-lg font-bold text-white tabular-nums">Acceso Libre</div>
+            <div className="text-xs text-zinc-400">Consulta pública gratuita en línea</div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECCIÓN 01: EXPLORADOR INTERACTIVO DE CAPACIDADES Y PROPÓSITO */}
+      <section id="sobre-el-proyecto" className="space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-900 pb-5">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="text-xs font-mono text-zinc-400">01. Plataforma y capacidades</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-balance">
+              Propósito y funcionalidades del monitor web
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed">
+            Visualización continua de telemetría sísmica instrumental sin restricciones de acceso ni suscripciones.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div className="p-5 rounded-lg border border-zinc-800 bg-zinc-950/40 backdrop-blur-md space-y-2.5">
-            <div className="w-8 h-8 rounded border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-5 flex flex-col gap-2.5">
+            {CAPABILITY_TABS.map((tab) => {
+              const isSelected = tab.id === activeTab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTabId(tab.id)}
+                  className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-colors duration-150 cursor-pointer flex items-start justify-between gap-3 ${
+                    isSelected
+                      ? 'bg-zinc-900 border-white/60 text-white'
+                      : 'bg-zinc-950 border-zinc-800 hover:border-zinc-600 text-zinc-300 hover:text-white'
+                  }`}
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 text-xs font-mono tabular-nums">
+                      <span className={isSelected ? 'text-white font-bold' : 'text-zinc-500'}>
+                        {tab.index}
+                      </span>
+                      <span className={isSelected ? 'text-zinc-300' : 'text-zinc-400'}>
+                        {tab.category}
+                      </span>
+                    </div>
+                    <div className="text-base font-bold text-white">{tab.title}</div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">{tab.summary}</p>
+                  </div>
+                  <ChevronRight
+                    className={`w-4 h-4 mt-1 shrink-0 transition-transform ${
+                      isSelected ? 'text-white translate-x-0.5' : 'text-zinc-500'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between gap-3 border-b border-zinc-900 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl border border-zinc-700 bg-zinc-900 flex items-center justify-center text-white shrink-0">
+                    <ActiveIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-mono text-zinc-400">
+                      {activeTab.index} {activeTab.category}
+                    </div>
+                    <h3 className="text-xl font-bold text-white tracking-tight">
+                      {activeTab.title}
+                    </h3>
+                  </div>
+                </div>
+                <span className="text-xs font-mono text-zinc-500 hidden sm:inline">
+                  m.sismosmex.com
+                </span>
+              </div>
+
+              <p className="text-sm text-zinc-300 leading-relaxed">
+                {activeTab.details}
+              </p>
+
+              <div className="divide-y divide-zinc-900 border border-zinc-800 rounded-xl bg-black/60">
+                {activeTab.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="px-4 py-3 flex items-center justify-between gap-4 text-xs"
+                  >
+                    <span className="text-zinc-400 font-mono">{metric.label}</span>
+                    <span className="text-white font-mono font-bold tabular-nums text-right">
+                      {metric.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-zinc-400">
+                Visualiza esta función directamente en el visor público.
+              </span>
+              <a
+                href="https://m.sismosmex.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:underline whitespace-nowrap"
+              >
+                <span>Abrir Monitor en Vivo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 pilares de propósito de SismosMex */}
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-800">
+          <div className="p-6 space-y-2.5">
+            <div className="w-8 h-8 rounded-lg border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white">
               <Radio className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-white text-base">Transmisión Continua</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
+            <p className="text-xs text-zinc-400 leading-relaxed">
               Recepción constante de señales geofónicas y acelerométricas para la identificación de perturbaciones telúricas en el momento de su ocurrencia.
             </p>
           </div>
 
-          <div className="p-5 rounded-lg border border-zinc-800 bg-zinc-950/40 backdrop-blur-md space-y-2.5">
-            <div className="w-8 h-8 rounded border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white">
+          <div className="p-6 space-y-2.5">
+            <div className="w-8 h-8 rounded-lg border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white">
               <Layers className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-white text-base">Integración de Fuentes</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
+            <p className="text-xs text-zinc-400 leading-relaxed">
               Combinación de registros de sismología comunitaria con reportes consolidados del Servicio Sismológico Nacional para verificar coordenadas y profundidad.
             </p>
           </div>
 
-          <div className="p-5 rounded-lg border border-zinc-800 bg-zinc-950/40 backdrop-blur-md space-y-2.5">
-            <div className="w-8 h-8 rounded border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white">
+          <div className="p-6 space-y-2.5">
+            <div className="w-8 h-8 rounded-lg border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white">
               <Wifi className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-white text-base">Información Libre</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
+            <p className="text-xs text-zinc-400 leading-relaxed">
               Plataforma pública sin costo ni restricciones de acceso para facilitar la consulta técnica y ciudadana sobre la sismicidad en el país.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Section: Red de Estaciones (Raspberry Shake + SSN) */}
-      <section id="red-de-estaciones" className="space-y-6">
-        <div className="border-b border-zinc-800 pb-3">
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Red de Estaciones y Fuentes de Datos
-          </h2>
-          <p className="text-xs text-zinc-400 mt-1">
-            Estructura técnica de los sensores que alimentan la plataforma SismosMex.
+      {/* SECCIÓN 02: RED DE ESTACIONES Y FUENTES DE DATOS */}
+      <section id="red-de-estaciones" className="space-y-8 scroll-mt-24">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-900 pb-5">
+          <div className="space-y-1.5">
+            <div className="text-xs font-mono text-zinc-400">02. Infraestructura instrumental</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Red de Estaciones y Fuentes de Datos
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed">
+            Estructura técnica de los sensores ciudadanos y redes geofísicas que alimentan la plataforma SismosMex.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Raspberry Shake Card */}
-          <div className="p-6 rounded-lg border border-zinc-800 bg-zinc-950/50 backdrop-blur-md space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded border border-zinc-700 bg-zinc-900 flex items-center justify-center">
-                <Cpu className="w-4 h-4 text-white" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center shrink-0">
+                  <Cpu className="w-4 h-4 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white text-lg">Red Raspberry Shake</h3>
+                  <div className="text-xs font-mono text-zinc-400">
+                    Sismología Ciudadana · Instrumental IoT
+                  </div>
+                </div>
               </div>
-              <div>
-                <h3 className="font-bold text-white text-base">Red Raspberry Shake</h3>
-                <div className="text-[11px] font-mono text-zinc-400">Sismología Ciudadana e Instrumental IoT</div>
-              </div>
+
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Estaciones sismológicas compactas equipadas con geófonos de velocidad vertical (4.5 Hz) y acelerómetros triaxiales. Operadas por ciudadanos, escuelas e investigadores en territorio mexicano.
+              </p>
             </div>
 
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Estaciones sismológicas compactas equipadas con geófonos de velocidad vertical (4.5 Hz) y acelerómetros triaxiales. Operadas por ciudadanos, escuelas e investigadores en territorio mexicano.
-            </p>
-
-            <div className="space-y-2 pt-2 border-t border-zinc-900 text-xs text-zinc-300">
-              <div className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+            <div className="space-y-2.5 pt-5 border-t border-zinc-900 text-xs sm:text-sm text-zinc-300">
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-white mt-0.5 shrink-0" />
                 <span>Transmisión en tiempo real con latencia mínima de llegada de onda.</span>
               </div>
-              <div className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-white mt-0.5 shrink-0" />
                 <span>Detección local del movimiento del suelo y aceleración pico.</span>
               </div>
-              <div className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-white mt-0.5 shrink-0" />
                 <span>Integración de telemetría a través de protocolos abiertos.</span>
               </div>
             </div>
           </div>
 
-          {/* SSN Card */}
-          <div className="p-6 rounded-lg border border-zinc-800 bg-zinc-950/50 backdrop-blur-md space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded border border-zinc-700 bg-zinc-900 flex items-center justify-center">
-                <Layers className="w-4 h-4 text-white" />
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center shrink-0">
+                  <Layers className="w-4 h-4 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white text-lg">
+                    Servicio Sismológico Nacional (SSN)
+                  </h3>
+                  <div className="text-xs font-mono text-zinc-400">
+                    Red Sísmica Oficial de México · UNAM
+                  </div>
+                </div>
               </div>
-              <div>
-                <h3 className="font-bold text-white text-base">Servicio Sismológico Nacional (SSN)</h3>
-                <div className="text-[11px] font-mono text-zinc-400">Red Sísmica Oficial de México · UNAM</div>
-              </div>
+
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Red sismológica institucional a cargo del Instituto de Geofísica de la Universidad Nacional Autónoma de México. Aporta los parámetros científicos oficiales de cada evento registrado.
+              </p>
             </div>
 
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Red sismológica institucional a cargo del Instituto de Geofísica de la Universidad Nacional Autónoma de México. Aporta los parámetros científicos oficiales de cada evento registrado.
-            </p>
-
-            <div className="space-y-2 pt-2 border-t border-zinc-900 text-xs text-zinc-300">
-              <div className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+            <div className="space-y-2.5 pt-5 border-t border-zinc-900 text-xs sm:text-sm text-zinc-300">
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-white mt-0.5 shrink-0" />
                 <span>Validación formal de magnitud (Magnitud de Momento y Magnitud Local).</span>
               </div>
-              <div className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-white mt-0.5 shrink-0" />
                 <span>Determinación precisa de profundidad hipocentral y coordenadas epicentrales.</span>
               </div>
-              <div className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-white mt-0.5 shrink-0" />
                 <span>Catálogo sísmico nacional histórico y contemporáneo.</span>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* Section: Capacidades del Monitor */}
-      <section id="capacidades" className="space-y-6">
-        <div className="border-b border-zinc-800 pb-3">
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Funcionalidades del Monitor Web
-          </h2>
+      {/* SECCIÓN 03: ECOSISTEMA (enlaces con rutas propias) Y AVISO INSTITUCIONAL */}
+      <section className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <a
+            href="/creditos"
+            onClick={(e) => handleRouteClick(e, '/creditos')}
+            className="p-6 sm:p-7 rounded-2xl border border-zinc-800 hover:border-zinc-500 bg-zinc-950 hover:bg-zinc-900/70 text-left transition-colors duration-150 cursor-pointer group space-y-2 block"
+          >
+            <div className="text-xs font-mono text-zinc-400">Sección Oficial · /creditos</div>
+            <div className="text-lg font-bold text-white flex items-center justify-between gap-4">
+              <span>Créditos del Proyecto</span>
+              <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Consulta las tecnologías, redes instrumentales y fuentes científicas que respaldan SismosMex.
+            </p>
+          </a>
+
+          <a
+            href="/colaboradores"
+            onClick={(e) => handleRouteClick(e, '/colaboradores')}
+            className="p-6 sm:p-7 rounded-2xl border border-zinc-800 hover:border-zinc-500 bg-zinc-950 hover:bg-zinc-900/70 text-left transition-colors duration-150 cursor-pointer group space-y-2 block"
+          >
+            <div className="text-xs font-mono text-zinc-400">Sección Oficial · /colaboradores</div>
+            <div className="text-lg font-bold text-white flex items-center justify-between gap-4">
+              <span>Red de Colaboradores</span>
+              <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Conoce al equipo de desarrollo, aliados estratégicos y difusores del monitor sísmico.
+            </p>
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-lg border border-zinc-800/90 bg-zinc-950/30 backdrop-blur-md space-y-2">
-            <div className="text-[10px] font-mono text-zinc-500 uppercase">01 / Detección</div>
-            <h4 className="font-bold text-white text-sm">Registro Inmediato</h4>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Visualización de la señal en el momento en que las ondas elásticas alcanzan las estaciones.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-lg border border-zinc-800/90 bg-zinc-950/30 backdrop-blur-md space-y-2">
-            <div className="text-[10px] font-mono text-zinc-500 uppercase">02 / Intensidad</div>
-            <h4 className="font-bold text-white text-sm">Escala Mercalli</h4>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Estimación de intensidad instrumental preliminar (I a X) asociada a la magnitud y profundidad.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-lg border border-zinc-800/90 bg-zinc-950/30 backdrop-blur-md space-y-2">
-            <div className="text-[10px] font-mono text-zinc-500 uppercase">03 / Cronología</div>
-            <h4 className="font-bold text-white text-sm">Historial Sísmico</h4>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Relación de los eventos telúricos más recientes reportados en el territorio nacional.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-lg border border-zinc-800/90 bg-zinc-950/30 backdrop-blur-md space-y-2">
-            <div className="text-[10px] font-mono text-zinc-500 uppercase">04 / Telemetría</div>
-            <h4 className="font-bold text-white text-sm">Estado de Sensores</h4>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Monitoreo continuo de la disponibilidad de enlace y latencia de cada nodo sismológico.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Section: Enlaces directos a Créditos y Colaboradores */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <button
-          onClick={onNavigateToCredits}
-          className="p-5 rounded-xl border border-zinc-800 hover:border-zinc-600 bg-zinc-950/40 hover:bg-zinc-900/60 backdrop-blur-md text-left transition-all cursor-pointer group"
+        {/* Aviso Institucional */}
+        <div
+          id="aviso-formal"
+          className="p-6 sm:p-7 rounded-2xl border border-zinc-800 bg-zinc-950 flex flex-col sm:flex-row sm:items-start gap-4"
         >
-          <div className="text-xs font-mono text-zinc-500 uppercase">Página Oficial</div>
-          <div className="text-base font-bold text-white flex items-center justify-between mt-1">
-            <span>Créditos del Proyecto</span>
-            <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+          <div className="w-9 h-9 rounded-lg border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white shrink-0">
+            <ShieldCheck className="w-4 h-4" />
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            Consulta el equipo, redes instrumentales y tecnologías de SismosMex.
-          </p>
-        </button>
-
-        <button
-          onClick={onNavigateToCollaborators}
-          className="p-5 rounded-xl border border-zinc-800 hover:border-zinc-600 bg-zinc-950/40 hover:bg-zinc-900/60 backdrop-blur-md text-left transition-all cursor-pointer group"
-        >
-          <div className="text-xs font-mono text-zinc-500 uppercase">Página Oficial</div>
-          <div className="text-base font-bold text-white flex items-center justify-between mt-1">
-            <span>Red de Colaboradores</span>
-            <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+          <div className="space-y-1.5">
+            <div className="text-xs font-mono font-bold text-zinc-200 uppercase tracking-wide">
+              Aviso Institucional
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              SismosMex es una herramienta de divulgación, investigación y monitoreo técnico instrumental independiente.{' '}
+              <strong className="text-white font-bold">
+                No constituye un sistema de alertamiento sísmico anticipado gubernamental
+              </strong>{' '}
+              (como SASMEX). Ante la ocurrencia de cualquier sismo, siga siempre los protocolos de Protección Civil de su localidad y atienda las instrucciones de las autoridades oficiales correspondientes.
+            </p>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            Revisa las estaciones ciudadanas e instituciones colaboradoras.
-          </p>
-        </button>
-      </section>
-
-      {/* Section: Nota Formal de Seguridad y Descargo */}
-      <section id="aviso-formal" className="p-6 rounded-lg border border-zinc-800 bg-zinc-950/60 backdrop-blur-md space-y-3">
-        <div className="flex items-center gap-2 text-zinc-300 font-mono text-xs font-semibold">
-          <ShieldCheck className="w-4 h-4 text-zinc-400" />
-          <span>AVISO INSTITUCIONAL</span>
         </div>
-        <p className="text-xs text-zinc-400 leading-relaxed">
-          SismosMex es una herramienta de divulgación, investigación y monitoreo técnico instrumental independiente. 
-          <strong> No constituye un sistema de alertamiento sísmico anticipado gubernamental</strong> (como SASMEX). 
-          Ante la ocurrencia de cualquier sismo, siga siempre los protocolos de Protección Civil de su localidad y atienda las instrucciones de las autoridades oficiales correspondientes.
-        </p>
       </section>
 
-      {/* Section: Direct Call to Action to Open the Monitor */}
-      <section id="acceso-monitor" className="rounded-xl sm:rounded-2xl border border-zinc-700 bg-zinc-950/90 backdrop-blur-xl p-6 sm:p-12 text-center space-y-4 sm:space-y-5">
-        <div className="max-w-xl mx-auto space-y-3">
-          <div className="inline-block text-[9px] sm:text-[10px] font-mono tracking-widest uppercase px-2.5 py-1 rounded border border-zinc-800 bg-black text-zinc-400">
-            ACCESO DIRECTO A LA PLATAFORMA
+      {/* PRE-FOOTER CONVERSION BANNER */}
+      <section
+        id="acceso-monitor"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 p-8 sm:p-14 text-center"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hero-dot-matrix opacity-30 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/80 pointer-events-none"
+        />
+
+        <div className="relative z-10 max-w-xl mx-auto space-y-4">
+          <div className="text-xs font-mono text-zinc-400">
+            Dualghost-Projects · Acceso directo en vivo
           </div>
-          
-          <h2 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-balance">
             Ingresar al Monitor Sísmico SismosMex
           </h2>
 
-          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Consulte la actividad sísmica en tiempo real a través del portal oficial.
+          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            Consulte la actividad sísmica en tiempo real desde cualquier navegador a través del portal oficial.
           </p>
 
-          <div className="pt-2 sm:pt-3">
+          <div className="pt-2 flex flex-col items-center gap-3">
             <a
               id="cta-open-monitor-bottom"
               href="https://m.sismosmex.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 min-h-[44px] rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-colors duration-150 shadow-md w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[46px] rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-colors duration-150 shadow-md w-full sm:w-auto whitespace-nowrap"
             >
               <span>Abrir Monitor</span>
               <ExternalLink className="w-4 h-4" />
             </a>
-          </div>
 
-          <div className="pt-1">
-            <span className="text-[10px] sm:text-[11px] font-mono text-zinc-500 break-all sm:break-normal">
+            <span className="text-xs font-mono text-zinc-500">
               URL oficial: https://m.sismosmex.com/
             </span>
           </div>
         </div>
       </section>
-
     </div>
   );
 };

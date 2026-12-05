@@ -1,56 +1,91 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
+import type { AppRoute } from '../App';
 
 interface FooterProps {
-  onNavigate: (page: 'inicio' | 'creditos' | 'colaboradores') => void;
+  onNavigate: (route: AppRoute) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  return (
-    <footer id="site-footer" className="mt-16 border-t border-zinc-900 bg-black py-8 px-4 sm:px-10 text-xs text-zinc-500">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5">
-        <div 
-          onClick={() => onNavigate('inicio')}
-          className="flex items-center gap-2.5 font-mono cursor-pointer hover:text-zinc-300 transition-colors py-1"
-        >
-          <img src="/smsmx.png" alt="SismosMex Logo" className="w-4 h-4 object-contain" />
-          <span className="font-bold text-zinc-300">SismosMex</span>
-          <span className="text-zinc-700">|</span>
-          <span>DQuake-Project</span>
-        </div>
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(route);
+  };
 
-        <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-          <button
-            onClick={() => onNavigate('inicio')}
-            className="hover:text-zinc-300 cursor-pointer transition-colors font-mono py-1 px-1.5"
+  return (
+    <footer
+      id="site-footer"
+      className="border-t border-zinc-900 bg-black py-8 px-4 sm:px-6 lg:px-8 text-xs text-zinc-500"
+    >
+      <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-5">
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
+          className="flex items-center gap-2.5 cursor-pointer hover:text-zinc-200 transition-colors py-1"
+        >
+          <img
+            src="/smsmx.png"
+            alt="SismosMex Logo"
+            referrerPolicy="no-referrer"
+            className="w-4 h-4 object-contain"
+          />
+          <span className="font-bold text-zinc-200">SismosMex</span>
+          <span aria-hidden="true" className="text-zinc-700">·</span>
+          <span className="font-mono text-zinc-400">Dualghost-Projects</span>
+        </a>
+
+        <nav
+          aria-label="Enlaces del pie de página"
+          className="flex items-center gap-3 sm:gap-5 flex-wrap justify-center"
+        >
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
             Inicio
-          </button>
-          <span className="text-zinc-800">•</span>
-          <button
-            onClick={() => onNavigate('creditos')}
-            className="hover:text-zinc-300 cursor-pointer transition-colors font-mono py-1 px-1.5"
+          </a>
+          <span aria-hidden="true" className="text-zinc-800">·</span>
+          <a
+            href="/red-de-estaciones"
+            onClick={(e) => handleLinkClick(e, '/red-de-estaciones')}
+            className="hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
+          >
+            Red de Estaciones
+          </a>
+          <span aria-hidden="true" className="text-zinc-800">·</span>
+          <a
+            href="/creditos"
+            onClick={(e) => handleLinkClick(e, '/creditos')}
+            className="hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
             Créditos
-          </button>
-          <span className="text-zinc-800">•</span>
-          <button
-            onClick={() => onNavigate('colaboradores')}
-            className="hover:text-zinc-300 cursor-pointer transition-colors font-mono py-1 px-1.5"
+          </a>
+          <span aria-hidden="true" className="text-zinc-800">·</span>
+          <a
+            href="/colaboradores"
+            onClick={(e) => handleLinkClick(e, '/colaboradores')}
+            className="hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
             Colaboradores
-          </button>
-          <span className="text-zinc-800">•</span>
-          <a 
-            href="https://m.sismosmex.com/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="text-zinc-300 hover:text-white font-mono flex items-center gap-1 transition-colors py-1 px-1.5"
+          </a>
+          <span aria-hidden="true" className="text-zinc-800">·</span>
+          <a
+            href="https://m.sismosmex.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white hover:text-zinc-300 font-mono inline-flex items-center gap-1 transition-colors py-1 whitespace-nowrap"
           >
             <span>m.sismosmex.com</span>
             <ExternalLink className="w-3 h-3" />
           </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );

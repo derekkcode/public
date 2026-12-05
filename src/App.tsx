@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { MenuModal } from './components/MenuModal';
 import { Footer } from './components/Footer';
@@ -6,66 +6,122 @@ import { HomePage } from './pages/HomePage';
 import { CreditsPage } from './pages/CreditsPage';
 import { CollaboratorsPage } from './pages/CollaboratorsPage';
 
+export type AppRoute = '/' | '/red-de-estaciones' | '/creditos' | '/colaboradores';
+
+function parseRouteFromPathname(pathname: string): AppRoute {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  switch (normalized) {
+    case '/red-de-estaciones':
+      return '/red-de-estaciones';
+    case '/creditos':
+      return '/creditos';
+    case '/colaboradores':
+      return '/colaboradores';
+    default:
+      return '/';
+  }
+}
+
+const ROUTE_TITLES: Record<AppRoute, string> = {
+  '/': 'SismosMex - Monitor Sísmico',
+  '/red-de-estaciones': 'Red de Estaciones · SismosMex',
+  '/creditos': 'Créditos · SismosMex',
+  '/colaboradores': 'Colaboradores · SismosMex'
+};
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'inicio' | 'creditos' | 'colaboradores'>('inicio');
+  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
+    parseRouteFromPathname(window.location.pathname)
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Scroll to top whenever page changes
+  // Sync browser back/forward navigation
   useEffect(() => {
+    const handlePopState = () => {
+      setCurrentRoute(parseRouteFromPathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Update page title and scroll behavior on route change
+  useEffect(() => {
+    document.title = ROUTE_TITLES[currentRoute];
+
+    if (currentRoute === '/red-de-estaciones') {
+      const timer = window.setTimeout(() => {
+        const target = document.getElementById('red-de-estaciones');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [currentPage]);
+  }, [currentRoute]);
+
+  const handleNavigate = useCallback(
+    (route: AppRoute) => {
+      if (window.location.pathname !== route) {
+        window.history.pushState({}, '', route);
+      }
+
+      if (route === '/red-de-estaciones' && currentRoute === '/red-de-estaciones') {
+        const target = document.getElementById('red-de-estaciones');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
+      setCurrentRoute(route);
+    },
+    [currentRoute]
+  );
+
+  const isHomeOrStations =
+    currentRoute === '/' || currentRoute === '/red-de-estaciones';
 
   return (
-    <div id="sismosmex-app" className="min-h-screen bg-black text-zinc-100 flex flex-col selection:bg-zinc-800 selection:text-white">
-      
-      {/* Subtle monochrome ambient light with blur */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-white/[0.03] rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[140px]" />
-      </div>
-
-      {/* Translucent Navbar with Blur */}
-      <Navbar 
+    <div
+      id="sismosmex-app"
+      className="min-h-screen bg-black text-zinc-100 flex flex-col selection:bg-zinc-800 selection:text-white"
+    >
+      <Navbar
+        currentRoute={currentRoute}
+        onNavigate={handleNavigate}
         onOpenMenu={() => setIsMenuOpen(true)}
-        onNavigateHome={() => setCurrentPage('inicio')}
       />
 
-      {/* Clean Menu Modal: Only options! */}
-      <MenuModal 
+      <MenuModal
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
-        currentPage={currentPage}
-        onNavigate={(page) => setCurrentPage(page)}
+        currentRoute={currentRoute}
+        onNavigate={handleNavigate}
       />
 
-      {/* Main Content Area: switches between Inicio, Créditos, and Colaboradores */}
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-6 sm:py-10 md:py-14">
-        {currentPage === 'inicio' && (
-          <HomePage 
-            onNavigateToCredits={() => setCurrentPage('creditos')}
-            onNavigateToCollaborators={() => setCurrentPage('colaboradores')}
+      <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 sm:pb-24">
+        {isHomeOrStations && (
+          <HomePage
+            onNavigate={handleNavigate}
           />
         )}
 
-        {currentPage === 'creditos' && (
-          <CreditsPage 
-            onBack={() => setCurrentPage('inicio')}
-            onNavigateToCollaborators={() => setCurrentPage('colaboradores')}
+        {currentRoute === '/creditos' && (
+          <CreditsPage
+            onNavigate={handleNavigate}
           />
         )}
 
-        {currentPage === 'colaboradores' && (
-          <CollaboratorsPage 
-            onBack={() => setCurrentPage('inicio')}
+        {currentRoute === '/colaboradores' && (
+          <CollaboratorsPage
+            onNavigate={handleNavigate}
           />
         )}
       </main>
 
-      {/* Shared Formal Footer */}
-      <Footer 
-        onNavigate={(page) => setCurrentPage(page)}
-      />
-
+      <Footer onNavigate={handleNavigate} />
     </div>
   );
 }
