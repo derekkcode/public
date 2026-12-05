@@ -1,5 +1,6 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
+import smsmxIcon from '../assets/Smsmx.jpg';
 import type { AppRoute } from '../App';
 
 interface FooterProps {
@@ -30,10 +31,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           className="flex items-center gap-2.5 cursor-pointer hover:text-zinc-200 transition-colors py-1"
         >
           <img
-            src="/smsmx.png"
+            src={smsmxIcon}
             alt="SismosMex Logo"
             referrerPolicy="no-referrer"
-            className="w-4 h-4 object-contain"
+            className="w-5 h-5 rounded object-cover scale-105"
           />
           <span className="font-bold text-zinc-200">SismosMex</span>
           <span aria-hidden="true" className="text-zinc-700">·</span>

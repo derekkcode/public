@@ -1,5 +1,6 @@
 import React from 'react';
 import { Menu, ExternalLink, Activity } from 'lucide-react';
+import smsmxIcon from '../assets/Smsmx.jpg';
 import type { AppRoute } from '../App';
 
 interface NavbarProps {
@@ -39,12 +40,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={(e) => handleLinkClick(e, '/')}
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-md"
         >
-          <span className="w-8 h-8 rounded-lg border border-zinc-800 bg-zinc-950 flex items-center justify-center overflow-hidden p-1 shrink-0 group-hover:border-zinc-500 transition-colors">
+          <span className="w-8 h-8 rounded-lg bg-black flex items-center justify-center overflow-hidden shrink-0">
             <img
-              src="/smsmx.png"
+              src={smsmxIcon}
               alt="SismosMex"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover scale-105"
               onError={(e) => {
                 (e.currentTarget as HTMLElement).style.display = 'none';
                 const fallback = e.currentTarget.parentElement?.querySelector('.brand-fallback');
