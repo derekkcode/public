@@ -11,7 +11,7 @@ import {
   ChevronRight,
   Activity
 } from 'lucide-react';
-import smsmxIcon from '../assets/Smsmx.jpg';
+import smsmxIcon from '../assets/Smsmx.png';
 import type { AppRoute } from '../App';
 
 interface MenuModalProps {
@@ -104,12 +104,12 @@ export const MenuModal: React.FC<MenuModalProps> = ({
         >
           <header className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between border-b border-zinc-900">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
                 <img
                   src={smsmxIcon}
                   alt="SismosMex"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover scale-105"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <span className="text-base font-bold tracking-tight text-white">
