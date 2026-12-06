@@ -35,6 +35,29 @@ export default function App() {
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Sync light (default) / dark mode automatically with browser prefers-color-scheme
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = (isDark: boolean) => {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    };
+
+    applyTheme(mediaQuery.matches);
+
+    const handleThemeChange = (e: MediaQueryListEvent) => {
+      applyTheme(e.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleThemeChange);
+  }, []);
+
   // Sync browser back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
@@ -86,7 +109,7 @@ export default function App() {
   return (
     <div
       id="sismosmex-app"
-      className="min-h-screen bg-black text-zinc-100 flex flex-col selection:bg-zinc-800 selection:text-white"
+      className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-zinc-200 selection:text-zinc-950 dark:selection:bg-zinc-800 dark:selection:text-white transition-colors duration-200"
     >
       <Navbar
         currentRoute={currentRoute}
@@ -102,23 +125,9 @@ export default function App() {
       />
 
       <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 sm:pb-24">
-        {isHomeOrStations && (
-          <HomePage
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {currentRoute === '/creditos' && (
-          <CreditsPage
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {currentRoute === '/colaboradores' && (
-          <CollaboratorsPage
-            onNavigate={handleNavigate}
-          />
-        )}
+        {isHomeOrStations && <HomePage onNavigate={handleNavigate} />}
+        {currentRoute === '/creditos' && <CreditsPage onNavigate={handleNavigate} />}
+        {currentRoute === '/colaboradores' && <CollaboratorsPage onNavigate={handleNavigate} />}
       </main>
 
       <Footer onNavigate={handleNavigate} />

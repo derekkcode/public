@@ -190,17 +190,17 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
   const renderIcon = (iconType: string) => {
     switch (iconType) {
       case 'code':
-        return <Code2 className="w-4 h-4 text-white" />;
+        return <Code2 className="w-4 h-4 text-zinc-950 dark:text-white" />;
       case 'cpu':
-        return <Cpu className="w-4 h-4 text-white" />;
+        return <Cpu className="w-4 h-4 text-zinc-950 dark:text-white" />;
       case 'shield':
-        return <ShieldCheck className="w-4 h-4 text-white" />;
+        return <ShieldCheck className="w-4 h-4 text-zinc-950 dark:text-white" />;
       case 'building':
-        return <Building2 className="w-4 h-4 text-white" />;
+        return <Building2 className="w-4 h-4 text-zinc-950 dark:text-white" />;
       case 'radio':
-        return <Radio className="w-4 h-4 text-white" />;
+        return <Radio className="w-4 h-4 text-zinc-950 dark:text-white" />;
       default:
-        return <Layers className="w-4 h-4 text-white" />;
+        return <Layers className="w-4 h-4 text-zinc-950 dark:text-white" />;
     }
   };
 
@@ -223,11 +223,11 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="space-y-12 sm:space-y-14">
-      <div className="flex items-center justify-between border-b border-zinc-900 pb-4 gap-3">
+      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-900 pb-4 gap-3">
         <a
           href="/"
           onClick={(e) => handleRouteClick(e, '/')}
-          className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-full border border-zinc-800 hover:border-zinc-500 bg-zinc-950 hover:bg-zinc-900 text-zinc-300 hover:text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-full border border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 hover:text-zinc-950 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:hover:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Volver al Inicio</span>
@@ -238,29 +238,29 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 px-6 sm:px-10 py-10 sm:py-14">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-6 sm:px-10 py-10 sm:py-14 transition-colors">
         <div
           aria-hidden="true"
-          className="absolute inset-0 hero-dot-matrix opacity-35 pointer-events-none"
+          className="absolute inset-0 surface-dot-matrix opacity-55 dark:opacity-35 pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/75 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/35 to-white/85 dark:from-black/75 dark:via-black/35 dark:to-black/75 pointer-events-none"
         />
 
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="text-xs font-mono text-zinc-400">
+          <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
             Atribución y reconocimiento · Dualghost-Projects
           </div>
           <h1
-            className="font-bold text-white tracking-tight text-balance leading-tight"
+            className="font-bold text-zinc-950 dark:text-white tracking-tight text-balance leading-tight"
             style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3rem)' }}
           >
             Créditos del Proyecto
           </h1>
-          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
             Reconocimiento formal a las tecnologías, redes instrumentales y fuentes científicas que hacen posible la operación continua de{' '}
-            <span className="text-white font-bold">SismosMex</span>.
+            <span className="text-zinc-950 dark:text-white font-bold">SismosMex</span>.
           </p>
         </div>
       </section>
@@ -270,45 +270,45 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
           <article
             key={credit.id}
             id={`credit-card-${credit.id}`}
-            className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl border border-zinc-800 bg-zinc-950 hover:border-zinc-600 transition-colors space-y-6"
+            className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors space-y-6"
           >
             <div className="space-y-4">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 flex items-center justify-center shrink-0">
                   {renderIcon(credit.iconType)}
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-300 font-mono">
+                  <div className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-700 dark:text-zinc-300 font-mono">
                     <span>{credit.category}</span>
                     {credit.badge && (
                       <>
-                        <span aria-hidden="true" className="text-zinc-600">·</span>
-                        <span className="text-zinc-400">{credit.badge}</span>
+                        <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-600">·</span>
+                        <span className="text-zinc-500 dark:text-zinc-400">{credit.badge}</span>
                       </>
                     )}
                   </div>
-                  <h2 className="font-bold text-white text-lg leading-snug">
+                  <h2 className="font-bold text-zinc-950 dark:text-white text-lg leading-snug">
                     {credit.title}
                   </h2>
-                  <div className="text-xs text-zinc-400 font-mono truncate">
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 font-mono truncate">
                     {credit.subtitle}
                   </div>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
                 {credit.description}
               </p>
 
               {credit.metadata && credit.metadata.length > 0 && (
-                <div className="space-y-1.5 pt-3 border-t border-zinc-900 text-xs">
+                <div className="space-y-1.5 pt-3 border-t border-zinc-200 dark:border-zinc-900 text-xs">
                   {credit.metadata.map((meta, idx) => (
                     <div
                       key={idx}
-                      className="flex justify-between py-1 border-b border-zinc-900/70 last:border-0 gap-3"
+                      className="flex justify-between py-1 border-b border-zinc-200/70 dark:border-zinc-900/70 last:border-0 gap-3"
                     >
                       <span className="text-zinc-500 font-mono shrink-0">{meta.label}</span>
-                      <span className="text-zinc-200 font-mono tabular-nums text-right truncate">
+                      <span className="text-zinc-800 dark:text-zinc-200 font-mono tabular-nums text-right truncate">
                         {meta.value}
                       </span>
                     </div>
@@ -318,12 +318,12 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
             </div>
 
             {credit.buttons && credit.buttons.length > 0 && (
-              <div className="pt-4 border-t border-zinc-900 flex flex-wrap items-center gap-2.5">
+              <div className="pt-4 border-t border-zinc-200 dark:border-zinc-900 flex flex-wrap items-center gap-2.5">
                 {credit.buttons.map((btn, btnIdx) => {
                   const isPrimary = btn.type === 'primary';
                   const baseClasses = isPrimary
-                    ? 'bg-white hover:bg-zinc-200 text-black font-bold'
-                    : 'border border-zinc-800 hover:border-zinc-500 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-medium';
+                    ? 'bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-bold'
+                    : 'border border-zinc-300 hover:border-zinc-500 bg-white hover:bg-zinc-100 text-zinc-800 hover:text-zinc-950 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white font-medium';
 
                   return (
                     <a
@@ -346,12 +346,12 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
         ))}
       </section>
 
-      <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-800 bg-zinc-950">
+      <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 transition-colors">
         <div className="space-y-1">
-          <div className="text-base font-bold text-white">
+          <div className="text-base font-bold text-zinc-950 dark:text-white">
             ¿Deseas conocer a los colaboradores del equipo?
           </div>
-          <div className="text-xs sm:text-sm text-zinc-400">
+          <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
             Revisa los perfiles de desarrollo, aliados técnicos y difusores de la red.
           </div>
         </div>
@@ -360,7 +360,7 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
           <a
             href="/colaboradores"
             onClick={(e) => handleRouteClick(e, '/colaboradores')}
-            className="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-full border border-zinc-800 hover:border-zinc-500 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-medium text-xs transition-colors cursor-pointer whitespace-nowrap text-center"
+            className="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-full border border-zinc-300 hover:border-zinc-500 bg-white hover:bg-zinc-100 text-zinc-800 hover:text-zinc-950 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white font-medium text-xs transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             Ver Colaboradores
           </a>
@@ -369,7 +369,7 @@ export const CreditsPage: React.FC<CreditsPageProps> = ({ onNavigate }) => {
             href="https://m.sismosmex.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-bold text-xs transition-colors whitespace-nowrap"
           >
             <span>Abrir Monitor</span>
             <ExternalLink className="w-3.5 h-3.5" />

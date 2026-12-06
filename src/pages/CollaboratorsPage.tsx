@@ -147,11 +147,11 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
 
   return (
     <div className="space-y-12 sm:space-y-14">
-      <div className="flex items-center justify-between border-b border-zinc-900 pb-4 gap-3">
+      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-900 pb-4 gap-3">
         <a
           href="/"
           onClick={(e) => handleRouteClick(e, '/')}
-          className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-full border border-zinc-800 hover:border-zinc-500 bg-zinc-950 hover:bg-zinc-900 text-zinc-300 hover:text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-full border border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 hover:text-zinc-950 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:hover:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Volver al Inicio</span>
@@ -162,35 +162,35 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
         </div>
       </div>
 
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 px-6 sm:px-10 py-10 sm:py-14">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-6 sm:px-10 py-10 sm:py-14 transition-colors">
         <div
           aria-hidden="true"
-          className="absolute inset-0 hero-dot-matrix opacity-35 pointer-events-none"
+          className="absolute inset-0 surface-dot-matrix opacity-55 dark:opacity-35 pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/75 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/35 to-white/85 dark:from-black/75 dark:via-black/35 dark:to-black/75 pointer-events-none"
         />
 
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="text-xs font-mono text-zinc-400">
+          <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
             Equipo y red de apoyo · Dualghost-Projects
           </div>
           <h1
-            className="font-bold text-white tracking-tight text-balance leading-tight"
+            className="font-bold text-zinc-950 dark:text-white tracking-tight text-balance leading-tight"
             style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3rem)' }}
           >
             Colaboradores de SismosMex
           </h1>
-          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
             Equipo de desarrollo, alianzas estratégicas, soporte técnico y difusión para la plataforma de monitoreo sísmico.
           </p>
         </div>
       </section>
 
       <section className="space-y-5">
-        <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
-          <h2 className="text-sm font-bold text-zinc-300">
+        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-900 pb-3">
+          <h2 className="text-sm font-bold text-zinc-800 dark:text-zinc-300">
             Integrantes del proyecto
           </h2>
           <span className="text-xs font-mono text-zinc-500 tabular-nums">
@@ -209,8 +209,8 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                 id={`collaborator-card-${collab.id}`}
                 className={`relative overflow-hidden rounded-2xl border p-5 sm:p-7 transition-colors duration-150 ${
                   isDeveloper
-                    ? 'border-zinc-700 bg-zinc-950'
-                    : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'
+                    ? 'border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950'
+                    : 'border-zinc-200 bg-zinc-50 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600'
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
@@ -218,8 +218,8 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                     <div
                       className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border flex items-center justify-center font-mono font-bold text-lg shrink-0 overflow-hidden ${
                         isDeveloper
-                          ? 'bg-zinc-900 border-zinc-600 text-white'
-                          : 'bg-zinc-900 border-zinc-800 text-zinc-300'
+                          ? 'bg-white border-zinc-300 text-zinc-950 dark:bg-zinc-900 dark:border-zinc-600 dark:text-white'
+                          : 'bg-white border-zinc-200 text-zinc-700 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300'
                       }`}
                     >
                       {showImage ? (
@@ -234,7 +234,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                           }
                         />
                       ) : isDeveloper ? (
-                        <Code2 className="w-6 h-6 text-white" />
+                        <Code2 className="w-6 h-6 text-zinc-950 dark:text-white" />
                       ) : (
                         collab.avatarText
                       )}
@@ -242,31 +242,37 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
 
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">
+                        <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white tracking-tight truncate">
                           {collab.name}
                         </h3>
                         {collab.handle && (
-                          <span className="text-xs sm:text-sm font-mono text-zinc-400 truncate">
+                          <span className="text-xs sm:text-sm font-mono text-zinc-500 dark:text-zinc-400 truncate">
                             @{collab.handle.replace(/^@/, '')}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-2 text-xs font-mono text-zinc-400">
-                        <span className={isDeveloper ? 'text-white font-bold' : 'text-zinc-300'}>
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                        <span
+                          className={
+                            isDeveloper
+                              ? 'text-zinc-950 dark:text-white font-bold'
+                              : 'text-zinc-700 dark:text-zinc-300'
+                          }
+                        >
                           {collab.badgeLabel}
                         </span>
                         {isDeveloper && (
                           <>
-                            <span aria-hidden="true" className="text-zinc-600">·</span>
+                            <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-600">·</span>
                             <span>Core Team</span>
                           </>
                         )}
-                        <span aria-hidden="true" className="text-zinc-600">·</span>
+                        <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-600">·</span>
                         <span className="text-zinc-500">Red SismosMex</span>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed pt-1">
+                      <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 max-w-2xl leading-relaxed pt-1">
                         {collab.description}
                       </p>
                     </div>
@@ -278,11 +284,11 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                         type="button"
                         id={`btn-projects-${collab.id}`}
                         onClick={() => handleOpenProjects(collab.name, collab.projects)}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-zinc-700 hover:border-white bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs transition-colors cursor-pointer whitespace-nowrap w-full sm:w-auto group"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-zinc-300 hover:border-zinc-950 bg-white hover:bg-zinc-100 text-zinc-950 dark:border-zinc-700 dark:hover:border-white dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-white font-medium text-xs transition-colors cursor-pointer whitespace-nowrap w-full sm:w-auto group"
                       >
-                        <FolderGit2 className="w-4 h-4 text-zinc-300 group-hover:text-white" />
+                        <FolderGit2 className="w-4 h-4 text-zinc-600 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white" />
                         <span>Ver proyectos</span>
-                        <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+                        <ChevronRight className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
                       </button>
                     )}
 
@@ -292,11 +298,11 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                         href={collab.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-red-900/60 hover:border-red-500 bg-red-950/35 hover:bg-red-950/60 text-red-200 hover:text-white font-medium text-xs transition-colors whitespace-nowrap w-full sm:w-auto cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-red-200 hover:border-red-400 bg-red-50 hover:bg-red-100 text-red-700 hover:text-red-900 dark:border-red-900/60 dark:hover:border-red-500 dark:bg-red-950/35 dark:hover:bg-red-950/60 dark:text-red-200 dark:hover:text-white font-medium text-xs transition-colors whitespace-nowrap w-full sm:w-auto cursor-pointer"
                       >
-                        <Youtube className="w-4 h-4 text-red-500" />
+                        <Youtube className="w-4 h-4 text-red-600 dark:text-red-500" />
                         <span>Canal de YouTube</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-red-400/80" />
+                        <ExternalLink className="w-3.5 h-3.5 text-red-500 dark:text-red-400/80" />
                       </a>
                     )}
 
@@ -306,11 +312,11 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                         href={collab.tiktokUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-zinc-700 hover:border-white bg-zinc-900 hover:bg-zinc-800 text-zinc-100 hover:text-white font-medium text-xs transition-colors whitespace-nowrap w-full sm:w-auto cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-zinc-300 hover:border-zinc-950 bg-white hover:bg-zinc-100 text-zinc-900 hover:text-black dark:border-zinc-700 dark:hover:border-white dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-100 dark:hover:text-white font-medium text-xs transition-colors whitespace-nowrap w-full sm:w-auto cursor-pointer"
                       >
-                        <Video className="w-4 h-4 text-white" />
+                        <Video className="w-4 h-4 text-zinc-950 dark:text-white" />
                         <span>TikTok</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                        <ExternalLink className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
                       </a>
                     )}
 
@@ -319,7 +325,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                         href="https://m.sismosmex.com/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors whitespace-nowrap w-full sm:w-auto"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-bold text-xs transition-colors whitespace-nowrap w-full sm:w-auto"
                       >
                         <span>SismosMex</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -333,12 +339,12 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
         </div>
       </section>
 
-      <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-800 bg-zinc-950">
+      <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 transition-colors">
         <div className="space-y-1">
-          <div className="text-base font-bold text-white">
+          <div className="text-base font-bold text-zinc-950 dark:text-white">
             Visualiza la red en tiempo real
           </div>
-          <div className="text-xs sm:text-sm text-zinc-400">
+          <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
             Accede directamente al monitor sísmico público interactivo.
           </div>
         </div>
@@ -346,7 +352,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
           href="https://m.sismosmex.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors whitespace-nowrap w-full sm:w-auto shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-bold text-xs transition-colors whitespace-nowrap w-full sm:w-auto shrink-0"
         >
           <span>Abrir Monitor</span>
           <ExternalLink className="w-3.5 h-3.5" />
