@@ -56,7 +56,7 @@ const COLLABORATORS_DATA: CollaboratorBanner[] = [
     badgeLabel: 'Partner',
     description: 'Partner y apoyo en el monitor sísmico.',
     avatarText: 'AH',
-    avatarImage: '/adri.jpeg',
+    avatarImage: '/adri.jpeg?v=2',
     projects: [
       {
         id: 'sismos-mp-app',
