@@ -57,6 +57,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </a>
           <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-800">·</span>
           <a
+            href="/novedades"
+            onClick={(e) => handleLinkClick(e, '/novedades')}
+            className="hover:text-zinc-950 dark:hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
+          >
+            {t('Novedades')}
+          </a>
+          <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-800">·</span>
+          <a
             href="/red-de-estaciones"
             onClick={(e) => handleLinkClick(e, '/red-de-estaciones')}
             className="hover:text-zinc-950 dark:hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"

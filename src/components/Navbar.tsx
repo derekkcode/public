@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Zone 2: Clean Direct Navigation Links with distinct URLs */}
         <nav
           aria-label={t('Navegación principal')}
-          className="hidden md:flex items-center gap-4 lg:gap-7"
+          className="hidden lg:flex items-center gap-6 xl:gap-7"
         >
           <a
             href="/"
@@ -80,6 +80,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             {t('Inicio')}
+          </a>
+
+          <a
+            href="/novedades"
+            onClick={(e) => handleLinkClick(e, '/novedades')}
+            className={`${navLinkBase} ${
+              currentRoute === '/novedades'
+                ? 'text-zinc-950 dark:text-white after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1.5px] after:bg-zinc-950 dark:after:bg-white'
+                : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+            }`}
+          >
+            {t('Novedades')}
           </a>
 
           <a
@@ -148,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="header-menu-btn"
             type="button"
             onClick={onOpenMenu}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white/80 text-zinc-800 hover:text-black dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:text-white transition-colors duration-150 cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white/80 text-zinc-800 hover:text-black dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:text-white transition-colors duration-150 cursor-pointer shrink-0"
             aria-label={t('Abrir Menú')}
           >
             <Menu className="w-4 h-4" />

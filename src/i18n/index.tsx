@@ -1,8 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { JA } from './ja';
+import { JA_UPDATES } from './ja-novedades';
 
 export type Lang = 'es' | 'ja';
 
+const DICTIONARY: Record<string, string> = { ...JA, ...JA_UPDATES };
 const STORAGE_KEY = 'sismosmex_web_lang';
 
 // Orden: enlace con ?lang=ja, lo que la persona eligió antes y el idioma del navegador
@@ -47,7 +49,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLangState(next);
   }, []);
 
-  const t = useCallback((es: string) => (lang === 'ja' ? JA[es] ?? es : es), [lang]);
+  const t = useCallback((es: string) => (lang === 'ja' ? DICTIONARY[es] ?? es : es), [lang]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -64,6 +66,14 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
 };
 
 export const useLang = () => useContext(LangContext);
+
+/** Fecha AAAA-MM-DD escrita en el idioma activo */
+export const formatDate = (date: string, lang: Lang) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString(lang === 'ja' ? 'ja-JP' : 'es-MX', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
 
 /** Convierte las partes entre **asteriscos** en texto resaltado */
 export function withBold(text: string, className: string): React.ReactNode[] {

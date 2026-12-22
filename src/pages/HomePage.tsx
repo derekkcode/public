@@ -232,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <UpdatesSection />
+      <UpdatesSection onRouteClick={handleRouteClick} />
 
       {/* SECCIÓN 01: EXPLORADOR INTERACTIVO DE CAPACIDADES Y PROPÓSITO */}
       <section id="sobre-el-proyecto" className="space-y-8">

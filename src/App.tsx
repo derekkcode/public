@@ -3,17 +3,20 @@ import { Navbar } from './components/Navbar';
 import { MenuModal } from './components/MenuModal';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { UpdatesPage } from './pages/UpdatesPage';
 import { CreditsPage } from './pages/CreditsPage';
 import { CollaboratorsPage } from './pages/CollaboratorsPage';
 import { useLang } from './i18n';
 
-export type AppRoute = '/' | '/red-de-estaciones' | '/creditos' | '/colaboradores';
+export type AppRoute = '/' | '/novedades' | '/red-de-estaciones' | '/creditos' | '/colaboradores';
 
 function parseRouteFromPathname(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
   switch (normalized) {
     case '/red-de-estaciones':
       return '/red-de-estaciones';
+    case '/novedades':
+      return '/novedades';
     case '/creditos':
       return '/creditos';
     case '/colaboradores':
@@ -26,6 +29,7 @@ function parseRouteFromPathname(pathname: string): AppRoute {
 const ROUTE_TITLES: Record<AppRoute, string> = {
   '/': 'SismosMex - Monitor Sísmico',
   '/red-de-estaciones': 'Red de Estaciones · SismosMex',
+  '/novedades': 'Novedades · SismosMex',
   '/creditos': 'Créditos · SismosMex',
   '/colaboradores': 'Colaboradores · SismosMex'
 };
@@ -130,6 +134,7 @@ export default function App() {
 
       <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 sm:pb-24">
         {isHomeOrStations && <HomePage onNavigate={handleNavigate} />}
+        {currentRoute === '/novedades' && <UpdatesPage onNavigate={handleNavigate} />}
         {currentRoute === '/creditos' && <CreditsPage onNavigate={handleNavigate} />}
         {currentRoute === '/colaboradores' && <CollaboratorsPage onNavigate={handleNavigate} />}
       </main>

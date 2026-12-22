@@ -6,6 +6,7 @@ import {
   Award,
   Users,
   Radio,
+  History,
   ExternalLink,
   ArrowUpRight,
   ChevronRight,
@@ -72,22 +73,29 @@ export const MenuModal: React.FC<MenuModalProps> = ({
       icon: Home
     },
     {
-      route: '/red-de-estaciones',
+      route: '/novedades',
       index: '02.',
+      title: 'Novedades',
+      description: 'Cambios del monitor, con fecha y video',
+      icon: History
+    },
+    {
+      route: '/red-de-estaciones',
+      index: '03.',
       title: 'Red de Estaciones',
       description: 'Infraestructura Raspberry Shake y datos oficiales del SSN',
       icon: Radio
     },
     {
       route: '/creditos',
-      index: '03.',
+      index: '04.',
       title: 'Créditos',
       description: 'Atribución técnica, instrumental y fuentes oficiales',
       icon: Award
     },
     {
       route: '/colaboradores',
-      index: '04.',
+      index: '05.',
       title: 'Colaboradores',
       description: 'Equipo de desarrollo, aliados y difusores de SismosMex',
       icon: Users

@@ -62,8 +62,14 @@ export const JA: Record<string, string> = {
   'Notas de actualización': 'アップデート情報',
   'Los cambios más recientes del monitor en m.sismosmex.com.': 'm.sismosmex.com のモニターの最新の変更点です。',
   'Lo más nuevo': '最新',
+  'Ver todas las novedades': 'すべての新着情報を見る',
+  'Novedades · SismosMex': '新着情報・SismosMex',
+  'Cambios del monitor, con fecha y video': 'モニターの変更点を日付と動画で紹介',
+  'Historial de cambios · m.sismosmex.com': '変更履歴・m.sismosmex.com',
+  'Novedades del monitor': 'モニターの新着情報',
+  'Los cambios del monitor SismosMex, del más reciente al más antiguo.': 'SismosMex モニターの変更点を、新しい順にまとめています。',
+  'Versión anterior': '以前のバージョン',
   'Actualizaciones anteriores': 'これまでのアップデート',
-  'Ver los cambios de la versión 1.1': 'バージョン1.1の変更点を見る',
   'El video es una simulación, no un sismo real.': '動画はシミュレーションです。実際の地震ではありません。',
   'Video: así se ven ahora los sismos profundos en el monitor': '動画：モニターでの深発地震の新しい表示',
   'Sismos profundos: primero la onda P, después la S': '深発地震：まずP波、そのあとにS波',
@@ -73,35 +79,6 @@ export const JA: Record<string, string> = {
   'Un anillo se llena mientras la onda S va subiendo. Cuando se completa, la onda S sale a la superficie.':
     'S波が上がってくる間、リングが満ちていきます。いっぱいになると、S波が地表に出てきます。',
   'La tarjeta avisa que la intensidad todavía es desconocida.': '震度がまだ不明であることを、カードでお知らせします。',
-  'Mensajes informativos y varias simulaciones': 'お知らせメッセージと複数のシミュレーション',
-  'Los avisos del monitor salen debajo del reloj y los lee el narrador. También se pueden ver varias simulaciones a la vez.':
-    'モニターからのお知らせを時計の下に表示し、ナレーターが読み上げます。複数のシミュレーションも同時に表示できます。',
-  'Sismos fuertes de todo el mundo': '世界の大きな地震',
-  'El mapa muestra los sismos de magnitud 7 o más en cualquier país, la cámara sigue mejor a las ondas y los sismos cancelados quedan en gris.':
-    '世界各地のマグニチュード7以上の地震を地図に表示します。カメラが波をより見やすく追い、取り消された地震は灰色で表示されます。',
-  'Japonés más natural': 'より自然な日本語',
-  'Términos como los de los avisos japoneses y una voz nueva para el narrador.':
-    '日本の地震情報に合わせた表現になり、ナレーターの声も新しくなりました。',
-  'Varios sismos al mismo tiempo': '複数の地震を同時に表示',
-  'Cada sismo tiene sus propias ondas y su propia tarjeta. También hay más estaciones de Centroamérica.':
-    '地震ごとに、波とカードを別々に表示します。中米の観測点も増えました。',
-  'Versión 1.1: vigilancia de tsunamis y panel nuevo': 'バージョン1.1：津波の監視と新しいパネル',
-  'Costas coloreadas con los boletines oficiales, un motor de detección nuevo y otro diseño para el panel lateral.':
-    '公式情報による海岸の色分け、新しい検出エンジン、サイドパネルの新デザイン。',
-  'Nueva vigilancia de tsunamis con los boletines oficiales del Centro de Alerta de Tsunamis de la Marina (México) y del PTWC (Pacífico y Caribe): costas coloreadas según la altura de las olas y hora de llegada a cada estado.':
-    'メキシコ海軍の津波警報センター（CAT）と太平洋津波警報センター（PTWC）の公式情報による津波の監視を追加：波の高さに応じた海岸の色分けと、各州への到達予想時刻。',
-  'Nuevo motor de detección: compara las estaciones que registraron el sismo con las que debieron registrarlo, para evitar falsas detecciones.':
-    '新しい検出エンジン：地震を記録した観測点と、記録するはずだった観測点を比較し、誤検出を防ぎます。',
-  'La llegada de la onda P se mide con mayor precisión, para un epicentro más exacto.':
-    'P波の到達時刻をより正確に測定し、震央の精度を向上。',
-  'Los sismos lejanos de otros países ya no se confunden con sismos locales.':
-    '遠方の海外の地震を国内の地震と誤認しなくなりました。',
-  'Nueva animación mientras se estima el epicentro: círculos amarillos que parpadean antes de confirmarse el sismo.':
-    '震央の推定中に表示される新しいアニメーション：地震の確定前に黄色い円が点滅します。',
-  'Nuevo diseño del panel lateral: sismo en curso, sacudida detectada, último sismo e historial.':
-    'サイドパネルのデザインを一新：発生中の地震、揺れの検出、最新の地震、地震履歴。',
-  'Nueva fuente Ubuntu y ajustes para cambiar el tamaño de la interfaz y del texto.':
-    'Ubuntu フォントを採用し、画面表示と文字のサイズを設定で変更できるようになりました。',
 
   // 01. Plataforma y capacidades
   '01. Plataforma y capacidades': '01. プラットフォームと機能',
