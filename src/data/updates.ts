@@ -40,7 +40,7 @@ export const FEATURED_UPDATE = {
   ],
   video: {
     path: '/videos/vista-telefono',
-    langs: ['es', 'en'],
+    langs: ['es', 'en', 'ja'],
     label: 'Video: la nueva vista para teléfono y los ajustes nuevos'
   } as UpdateVideoInfo
 };
