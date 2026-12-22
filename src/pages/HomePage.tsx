@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import heroMapImg from '../assets/monitor-map.png';
 import { SimulacroSection } from '../components/SimulacroSection';
+import { UpdatesSection } from '../components/UpdatesSection';
+import { useLang, withBold } from '../i18n';
 import type { AppRoute } from '../App';
 
 interface HomePageProps {
@@ -100,9 +102,10 @@ const CAPABILITY_TABS: CapabilityTab[] = [
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const { lang, t } = useLang();
   const [activeTabId, setActiveTabId] = useState<string>(CAPABILITY_TABS[0].id);
   const activeTab =
-    CAPABILITY_TABS.find((t) => t.id === activeTabId) || CAPABILITY_TABS[0];
+    CAPABILITY_TABS.find((tab) => tab.id === activeTabId) || CAPABILITY_TABS[0];
   const ActiveIcon = activeTab.icon;
 
   const handleRouteClick = (
@@ -128,7 +131,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         {/* Capa 1: Foto del mapa sísmico claramente visible con blur suave */}
         <img
           src={heroMapImg}
-          alt="Mapa sísmico en tiempo real de México en SismosMex"
+          alt={t('Mapa sísmico en tiempo real de México en SismosMex')}
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-center blur-[3px] scale-[1.03] brightness-125 contrast-115 saturate-125 pointer-events-none select-none"
         />
@@ -154,22 +157,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         {/* Bloque central de título y descripción */}
         <div className="relative z-10 max-w-4xl mx-auto my-auto flex flex-col items-center space-y-5">
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono tracking-wide text-zinc-200 drop-shadow">
-            <span className="text-white font-bold">Sistema Público de Información Sísmica</span>
+            <span className="text-white font-bold">{t('Sistema Público de Información Sísmica')}</span>
             <span aria-hidden="true" className="text-zinc-500">·</span>
             <span className="text-zinc-300">Dualghost-Projects</span>
           </div>
 
           <h1
             className="font-bold tracking-tight text-white leading-[1.06] text-balance drop-shadow-[0_2px_18px_rgba(0,0,0,0.75)]"
-            style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.85rem)' }}
+            style={{ fontSize: lang === 'ja' ? 'clamp(1.8rem, 4.6vw, 3.85rem)' : 'clamp(2.2rem, 4.6vw, 3.85rem)' }}
           >
-            Monitoreo Sísmico en Tiempo Real para México
+            {t('Monitoreo Sísmico en Tiempo Real para México')}
           </h1>
 
           <p className="text-sm sm:text-base md:text-lg text-zinc-100 max-w-2xl leading-relaxed font-normal drop-shadow-[0_1px_12px_rgba(0,0,0,0.75)]">
-            SismosMex es una plataforma web pública que integra el flujo continuo de estaciones ciudadanas{' '}
-            <span className="text-white font-bold">Raspberry Shake</span> con los reportes oficiales del{' '}
-            <span className="text-white font-bold">Servicio Sismológico Nacional (SSN)</span>.
+            {withBold(
+              t(
+                'SismosMex es una plataforma web pública que integra el flujo continuo de estaciones ciudadanas **Raspberry Shake** con los reportes oficiales del **Servicio Sismológico Nacional (SSN)**.'
+              ),
+              'text-white font-bold'
+            )}
           </p>
         </div>
 
@@ -182,7 +188,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-colors duration-150 shadow-xl w-full sm:w-auto whitespace-nowrap"
           >
-            <span>Abrir Monitor Sísmico</span>
+            <span>{t('Abrir Monitor Sísmico')}</span>
             <ExternalLink className="w-4 h-4" />
           </a>
 
@@ -191,52 +197,54 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             onClick={(e) => handleRouteClick(e, '/red-de-estaciones')}
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full border border-zinc-600 hover:border-white bg-black/75 hover:bg-zinc-900 text-zinc-100 hover:text-white font-medium text-sm transition-colors duration-150 backdrop-blur-md w-full sm:w-auto whitespace-nowrap"
           >
-            <span>Información de la Red</span>
+            <span>{t('Información de la Red')}</span>
             <ChevronRight className="w-4 h-4 text-zinc-300" />
           </a>
         </div>
       </section>
 
       {/* TIRA DE TELEMETRÍA Y ALCANCE */}
-      <section aria-label="Resumen operativo de la red">
+      <section aria-label={t('Resumen operativo de la red')}>
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-zinc-800 transition-colors">
           <div className="p-5 sm:p-6 space-y-1">
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Transmisión</div>
-            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">Tiempo Real</div>
-            <div className="text-xs text-zinc-600 dark:text-zinc-400">Protocolo SeedLink · Latencia &lt; 200 ms</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('Transmisión')}</div>
+            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">{t('Tiempo Real')}</div>
+            <div className="text-xs text-zinc-600 dark:text-zinc-400">{t('Protocolo SeedLink · Latencia < 200 ms')}</div>
           </div>
 
           <div className="p-5 sm:p-6 space-y-1">
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Arquitectura</div>
-            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">2 Redes Integradas</div>
-            <div className="text-xs text-zinc-600 dark:text-zinc-400">Raspberry Shake + SSN UNAM</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('Arquitectura')}</div>
+            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">{t('2 Redes Integradas')}</div>
+            <div className="text-xs text-zinc-600 dark:text-zinc-400">{t('Raspberry Shake + SSN UNAM')}</div>
           </div>
 
           <div className="p-5 sm:p-6 space-y-1">
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Intensidad</div>
-            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">Escala MMI (I–X)</div>
-            <div className="text-xs text-zinc-600 dark:text-zinc-400">Estimación instrumental preliminar</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('Intensidad')}</div>
+            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">{t('Escala MMI (I–X)')}</div>
+            <div className="text-xs text-zinc-600 dark:text-zinc-400">{t('Estimación instrumental preliminar')}</div>
           </div>
 
           <div className="p-5 sm:p-6 space-y-1">
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Disponibilidad</div>
-            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">Acceso Libre</div>
-            <div className="text-xs text-zinc-600 dark:text-zinc-400">Consulta pública gratuita en línea</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('Disponibilidad')}</div>
+            <div className="text-lg font-bold text-zinc-950 dark:text-white tabular-nums">{t('Acceso Libre')}</div>
+            <div className="text-xs text-zinc-600 dark:text-zinc-400">{t('Consulta pública gratuita en línea')}</div>
           </div>
         </div>
       </section>
+
+      <UpdatesSection />
 
       {/* SECCIÓN 01: EXPLORADOR INTERACTIVO DE CAPACIDADES Y PROPÓSITO */}
       <section id="sobre-el-proyecto" className="space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-900 pb-5">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">01. Plataforma y capacidades</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('01. Plataforma y capacidades')}</div>
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight text-balance">
-              Propósito y funcionalidades del monitor web
+              {t('Propósito y funcionalidades del monitor web')}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
-            Visualización continua de telemetría sísmica instrumental sin restricciones de acceso ni suscripciones.
+            {t('Visualización continua de telemetría sísmica instrumental sin restricciones de acceso ni suscripciones.')}
           </p>
         </div>
 
@@ -273,7 +281,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                             : 'text-zinc-600 dark:text-zinc-400'
                         }
                       >
-                        {tab.category}
+                        {t(tab.category)}
                       </span>
                     </div>
                     <div
@@ -281,14 +289,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         isSelected ? 'text-white' : 'text-zinc-950 dark:text-white'
                       }`}
                     >
-                      {tab.title}
+                      {t(tab.title)}
                     </div>
                     <p
                       className={`text-xs leading-relaxed ${
                         isSelected ? 'text-zinc-300 dark:text-zinc-400' : 'text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
-                      {tab.summary}
+                      {t(tab.summary)}
                     </p>
                   </div>
                   <ChevronRight
@@ -310,10 +318,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                   <div>
                     <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                      {activeTab.index} {activeTab.category}
+                      {activeTab.index} {t(activeTab.category)}
                     </div>
                     <h3 className="text-xl font-bold text-zinc-950 dark:text-white tracking-tight">
-                      {activeTab.title}
+                      {t(activeTab.title)}
                     </h3>
                   </div>
                 </div>
@@ -323,7 +331,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
 
               <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                {activeTab.details}
+                {t(activeTab.details)}
               </p>
 
               <div className="divide-y divide-zinc-200 dark:divide-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-black/60">
@@ -332,9 +340,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     key={metric.label}
                     className="px-4 py-3 flex items-center justify-between gap-4 text-xs"
                   >
-                    <span className="text-zinc-600 dark:text-zinc-400 font-mono">{metric.label}</span>
+                    <span className="text-zinc-600 dark:text-zinc-400 font-mono">{t(metric.label)}</span>
                     <span className="text-zinc-950 dark:text-white font-mono font-bold tabular-nums text-right">
-                      {metric.value}
+                      {t(metric.value)}
                     </span>
                   </div>
                 ))}
@@ -343,7 +351,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <div className="pt-4 border-t border-zinc-200 dark:border-zinc-900 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                Visualiza esta función directamente en el visor público.
+                {t('Visualiza esta función directamente en el visor público.')}
               </span>
               <a
                 href="https://m.sismosmex.com/"
@@ -351,7 +359,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-950 dark:text-white hover:underline whitespace-nowrap"
               >
-                <span>Abrir Monitor en Vivo</span>
+                <span>{t('Abrir Monitor en Vivo')}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -364,9 +372,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="w-8 h-8 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 flex items-center justify-center text-zinc-950 dark:text-white">
               <Radio className="w-4 h-4" />
             </div>
-            <h3 className="font-bold text-zinc-950 dark:text-white text-base">Transmisión Continua</h3>
+            <h3 className="font-bold text-zinc-950 dark:text-white text-base">{t('Transmisión Continua')}</h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Recepción constante de señales geofónicas y acelerométricas para la identificación de perturbaciones telúricas en el momento de su ocurrencia.
+              {t('Recepción constante de señales geofónicas y acelerométricas para la identificación de perturbaciones telúricas en el momento de su ocurrencia.')}
             </p>
           </div>
 
@@ -374,9 +382,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="w-8 h-8 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 flex items-center justify-center text-zinc-950 dark:text-white">
               <Layers className="w-4 h-4" />
             </div>
-            <h3 className="font-bold text-zinc-950 dark:text-white text-base">Integración de Fuentes</h3>
+            <h3 className="font-bold text-zinc-950 dark:text-white text-base">{t('Integración de Fuentes')}</h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Combinación de registros de sismología comunitaria con reportes consolidados del Servicio Sismológico Nacional para verificar coordenadas y profundidad.
+              {t('Combinación de registros de sismología comunitaria con reportes consolidados del Servicio Sismológico Nacional para verificar coordenadas y profundidad.')}
             </p>
           </div>
 
@@ -384,9 +392,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="w-8 h-8 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 flex items-center justify-center text-zinc-950 dark:text-white">
               <Wifi className="w-4 h-4" />
             </div>
-            <h3 className="font-bold text-zinc-950 dark:text-white text-base">Información Libre</h3>
+            <h3 className="font-bold text-zinc-950 dark:text-white text-base">{t('Información Libre')}</h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Plataforma pública sin costo ni restricciones de acceso para facilitar la consulta técnica y ciudadana sobre la sismicidad en el país.
+              {t('Plataforma pública sin costo ni restricciones de acceso para facilitar la consulta técnica y ciudadana sobre la sismicidad en el país.')}
             </p>
           </div>
         </div>
@@ -396,13 +404,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section id="red-de-estaciones" className="space-y-8 scroll-mt-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-900 pb-5">
           <div className="space-y-1.5">
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">02. Infraestructura instrumental</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('02. Infraestructura instrumental')}</div>
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight">
-              Red de Estaciones y Fuentes de Datos
+              {t('Red de Estaciones y Fuentes de Datos')}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
-            Estructura técnica de los sensores ciudadanos y redes geofísicas que alimentan la plataforma SismosMex.
+            {t('Estructura técnica de los sensores ciudadanos y redes geofísicas que alimentan la plataforma SismosMex.')}
           </p>
         </div>
 
@@ -414,30 +422,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <Cpu className="w-4 h-4 text-zinc-950 dark:text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-zinc-950 dark:text-white text-lg">Red Raspberry Shake</h3>
+                  <h3 className="font-bold text-zinc-950 dark:text-white text-lg">{t('Red Raspberry Shake')}</h3>
                   <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                    Sismología Ciudadana · Instrumental IoT
+                    {t('Sismología Ciudadana · Instrumental IoT')}
                   </div>
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Estaciones sismológicas compactas equipadas con geófonos de velocidad vertical (4.5 Hz) y acelerómetros triaxiales. Operadas por ciudadanos, escuelas e investigadores en territorio mexicano.
+                {t('Estaciones sismológicas compactas equipadas con geófonos de velocidad vertical (4.5 Hz) y acelerómetros triaxiales. Operadas por ciudadanos, escuelas e investigadores en territorio mexicano.')}
               </p>
             </div>
 
             <div className="space-y-2.5 pt-5 border-t border-zinc-200 dark:border-zinc-900 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-zinc-950 dark:text-white mt-0.5 shrink-0" />
-                <span>Transmisión en tiempo real con latencia mínima de llegada de onda.</span>
+                <span>{t('Transmisión en tiempo real con latencia mínima de llegada de onda.')}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-zinc-950 dark:text-white mt-0.5 shrink-0" />
-                <span>Detección local del movimiento del suelo y aceleración pico.</span>
+                <span>{t('Detección local del movimiento del suelo y aceleración pico.')}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-zinc-950 dark:text-white mt-0.5 shrink-0" />
-                <span>Integración de telemetría a través de protocolos abiertos.</span>
+                <span>{t('Integración de telemetría a través de protocolos abiertos.')}</span>
               </div>
             </div>
           </div>
@@ -450,31 +458,31 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
                 <div>
                   <h3 className="font-bold text-zinc-950 dark:text-white text-lg">
-                    Servicio Sismológico Nacional (SSN)
+                    {t('Servicio Sismológico Nacional (SSN)')}
                   </h3>
                   <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                    Red Sísmica Oficial de México · UNAM
+                    {t('Red Sísmica Oficial de México · UNAM')}
                   </div>
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Red sismológica institucional a cargo del Instituto de Geofísica de la Universidad Nacional Autónoma de México. Aporta los parámetros científicos oficiales de cada evento registrado.
+                {t('Red sismológica institucional a cargo del Instituto de Geofísica de la Universidad Nacional Autónoma de México. Aporta los parámetros científicos oficiales de cada evento registrado.')}
               </p>
             </div>
 
             <div className="space-y-2.5 pt-5 border-t border-zinc-200 dark:border-zinc-900 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-zinc-950 dark:text-white mt-0.5 shrink-0" />
-                <span>Validación formal de magnitud (Magnitud de Momento y Magnitud Local).</span>
+                <span>{t('Validación formal de magnitud (Magnitud de Momento y Magnitud Local).')}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-zinc-950 dark:text-white mt-0.5 shrink-0" />
-                <span>Determinación precisa de profundidad hipocentral y coordenadas epicentrales.</span>
+                <span>{t('Determinación precisa de profundidad hipocentral y coordenadas epicentrales.')}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-zinc-950 dark:text-white mt-0.5 shrink-0" />
-                <span>Catálogo sísmico nacional histórico y contemporáneo.</span>
+                <span>{t('Catálogo sísmico nacional histórico y contemporáneo.')}</span>
               </div>
             </div>
           </div>
@@ -489,13 +497,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             onClick={(e) => handleRouteClick(e, '/creditos')}
             className="p-6 sm:p-7 rounded-2xl border border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100/80 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:hover:bg-zinc-900/70 text-left transition-colors duration-150 cursor-pointer group space-y-2 block"
           >
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Sección Oficial · /creditos</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('Sección Oficial · /creditos')}</div>
             <div className="text-lg font-bold text-zinc-950 dark:text-white flex items-center justify-between gap-4">
-              <span>Créditos del Proyecto</span>
+              <span>{t('Créditos del Proyecto')}</span>
               <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-950 dark:text-zinc-500 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Consulta las tecnologías, redes instrumentales y fuentes científicas que respaldan SismosMex.
+              {t('Consulta las tecnologías, redes instrumentales y fuentes científicas que respaldan SismosMex.')}
             </p>
           </a>
 
@@ -504,13 +512,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             onClick={(e) => handleRouteClick(e, '/colaboradores')}
             className="p-6 sm:p-7 rounded-2xl border border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100/80 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:hover:bg-zinc-900/70 text-left transition-colors duration-150 cursor-pointer group space-y-2 block"
           >
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Sección Oficial · /colaboradores</div>
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{t('Sección Oficial · /colaboradores')}</div>
             <div className="text-lg font-bold text-zinc-950 dark:text-white flex items-center justify-between gap-4">
-              <span>Red de Colaboradores</span>
+              <span>{t('Red de Colaboradores')}</span>
               <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-950 dark:text-zinc-500 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Conoce al equipo de desarrollo, aliados estratégicos y difusores del monitor sísmico.
+              {t('Conoce al equipo de desarrollo, aliados estratégicos y difusores del monitor sísmico.')}
             </p>
           </a>
         </div>
@@ -525,14 +533,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
           <div className="space-y-1.5">
             <div className="text-xs font-mono font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
-              Aviso Institucional
+              {t('Aviso Institucional')}
             </div>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              SismosMex es una herramienta de divulgación, investigación y monitoreo técnico instrumental independiente.{' '}
-              <strong className="text-zinc-950 dark:text-white font-bold">
-                No constituye un sistema de alertamiento sísmico anticipado gubernamental
-              </strong>{' '}
-              (como SASMEX). Ante la ocurrencia de cualquier sismo, siga siempre los protocolos de Protección Civil de su localidad y atienda las instrucciones de las autoridades oficiales correspondientes.
+              {withBold(
+                t(
+                  'SismosMex es una herramienta de divulgación, investigación y monitoreo técnico instrumental independiente. **No constituye un sistema de alertamiento sísmico anticipado gubernamental** (como SASMEX). Ante la ocurrencia de cualquier sismo, siga siempre los protocolos de Protección Civil de su localidad y atienda las instrucciones de las autoridades oficiales correspondientes.'
+                ),
+                'text-zinc-950 dark:text-white font-bold'
+              )}
             </p>
           </div>
         </div>
@@ -554,15 +563,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         <div className="relative z-10 max-w-xl mx-auto space-y-4">
           <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-            Dualghost-Projects · Acceso directo en vivo
+            {t('Dualghost-Projects · Acceso directo en vivo')}
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight text-balance">
-            Ingresar al Monitor Sísmico SismosMex
+            {t('Ingresar al Monitor Sísmico SismosMex')}
           </h2>
 
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-            Consulte la actividad sísmica en tiempo real desde cualquier navegador a través del portal oficial.
+            {t('Consulte la actividad sísmica en tiempo real desde cualquier navegador a través del portal oficial.')}
           </p>
 
           <div className="pt-2 flex flex-col items-center gap-3">
@@ -573,12 +582,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[46px] rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-bold text-sm transition-colors duration-150 shadow-md w-full sm:w-auto whitespace-nowrap"
             >
-              <span>Abrir Monitor</span>
+              <span>{t('Abrir Monitor')}</span>
               <ExternalLink className="w-4 h-4" />
             </a>
 
             <span className="text-xs font-mono text-zinc-500">
-              URL oficial: https://m.sismosmex.com/
+              {t('URL oficial: https://m.sismosmex.com/')}
             </span>
           </div>
         </div>

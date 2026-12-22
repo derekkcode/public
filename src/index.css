@@ -20,6 +20,17 @@
   }
 }
 
+/* Japonés: las letras latinas siguen en Ubuntu y el resto usa la fuente del sistema */
+html[lang='ja'] body {
+  font-family: 'Ubuntu', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
+html[lang='ja'] .font-mono {
+  font-family: 'Ubuntu Mono', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
+}
+
 /* Custom scrollbar adaptive for Light (default) and Dark */
 ::-webkit-scrollbar {
   width: 6px;

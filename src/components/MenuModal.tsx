@@ -12,6 +12,7 @@ import {
   Activity
 } from 'lucide-react';
 import smsmxIcon from '../assets/Smsmx.png';
+import { useLang } from '../i18n';
 import type { AppRoute } from '../App';
 
 interface MenuModalProps {
@@ -27,6 +28,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
   currentRoute,
   onNavigate
 }) => {
+  const { t } = useLang();
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -122,16 +125,16 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               type="button"
               onClick={onClose}
               className="inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[40px] rounded-full border border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 hover:text-black dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:hover:bg-zinc-900 dark:text-zinc-200 dark:hover:text-white text-xs font-medium transition-colors cursor-pointer"
-              aria-label="Cerrar Menú"
+              aria-label={t('Cerrar Menú')}
             >
-              <span>Cerrar</span>
+              <span>{t('Cerrar')}</span>
               <X className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
             </button>
           </header>
 
           <main className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col justify-center space-y-4">
             <div className="text-xs font-mono text-zinc-500 pb-1">
-              Navegación del sitio
+              {t('Navegación del sitio')}
             </div>
 
             <nav className="space-y-2.5">
@@ -173,7 +176,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                             {item.index}
                           </span>
                           <h2 className="text-base sm:text-lg font-bold tracking-tight truncate">
-                            {item.title}
+                            {t(item.title)}
                           </h2>
                         </div>
                         <p
@@ -183,7 +186,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                               : 'text-zinc-600 dark:text-zinc-400'
                           }`}
                         >
-                          {item.description}
+                          {t(item.description)}
                         </p>
                       </div>
                     </div>
@@ -214,7 +217,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   </div>
                   <div className="min-w-0">
                     <div className="text-sm sm:text-base font-bold flex items-center gap-1.5 truncate">
-                      <span>Abrir Monitor Sísmico</span>
+                      <span>{t('Abrir Monitor Sísmico')}</span>
                       <ArrowUpRight className="w-4 h-4 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors" />
                     </div>
                     <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono truncate">
@@ -230,7 +233,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
           <footer className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 border-t border-zinc-200 dark:border-zinc-900 flex items-center justify-between text-xs text-zinc-500">
             <span>SismosMex · Dualghost-Projects</span>
-            <span>ESC para cerrar</span>
+            <span>{t('ESC para cerrar')}</span>
           </footer>
         </motion.div>
       )}

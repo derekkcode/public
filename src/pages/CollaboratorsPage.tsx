@@ -9,6 +9,7 @@ import {
   Video
 } from 'lucide-react';
 import { ProjectsModal, ProjectItem } from '../components/ProjectsModal';
+import { useLang } from '../i18n';
 import type { AppRoute } from '../App';
 
 interface CollaboratorBanner {
@@ -24,6 +25,7 @@ interface CollaboratorBanner {
   projects?: ProjectItem[];
   youtubeUrl?: string;
   tiktokUrl?: string;
+  xUrl?: string;
 }
 
 const COLLABORATORS_DATA: CollaboratorBanner[] = [
@@ -105,6 +107,17 @@ const COLLABORATORS_DATA: CollaboratorBanner[] = [
     avatarText: 'MJ',
     avatarImage: '/mateo.jpeg',
     tiktokUrl: 'https://www.tiktok.com/@mateo_jimenez4276?_r=1&_t=ZS-99sVQzT3Dz2'
+  },
+  {
+    id: 'yuto',
+    name: 'ゆーと',
+    handle: 'm4qk9_yuchan',
+    cardType: 'colaborador',
+    badgeLabel: 'COLABORADOR',
+    description: 'Colaborador en traducción del monitor y página principal en japonés.',
+    avatarText: 'ゆ',
+    avatarImage: '/yuto.jpg',
+    xUrl: 'https://x.com/m4qk9_yuchan'
   }
 ];
 
@@ -113,6 +126,7 @@ interface CollaboratorsPageProps {
 }
 
 export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate }) => {
+  const { lang, t } = useLang();
   const [activeProjectsModal, setActiveProjectsModal] = useState<{
     isOpen: boolean;
     name: string;
@@ -154,7 +168,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
           className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-full border border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 hover:text-zinc-950 dark:border-zinc-800 dark:hover:border-zinc-500 dark:bg-zinc-950 dark:hover:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Volver al Inicio</span>
+          <span>{t('Volver al Inicio')}</span>
         </a>
 
         <div className="text-xs font-mono text-zinc-500 truncate">
@@ -174,16 +188,16 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
 
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-            Equipo y red de apoyo · Dualghost-Projects
+            {t('Equipo y red de apoyo · Dualghost-Projects')}
           </div>
           <h1
             className="font-bold text-zinc-950 dark:text-white tracking-tight text-balance leading-tight"
             style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3rem)' }}
           >
-            Colaboradores de SismosMex
+            {t('Colaboradores de SismosMex')}
           </h1>
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
-            Equipo de desarrollo, alianzas estratégicas, soporte técnico y difusión para la plataforma de monitoreo sísmico.
+            {t('Equipo de desarrollo, alianzas estratégicas, soporte técnico y difusión para la plataforma de monitoreo sísmico.')}
           </p>
         </div>
       </section>
@@ -191,10 +205,10 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
       <section className="space-y-5">
         <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-900 pb-3">
           <h2 className="text-sm font-bold text-zinc-800 dark:text-zinc-300">
-            Integrantes del proyecto
+            {t('Integrantes del proyecto')}
           </h2>
           <span className="text-xs font-mono text-zinc-500 tabular-nums">
-            {COLLABORATORS_DATA.length} perfiles activos
+            {COLLABORATORS_DATA.length}{lang === 'ja' ? '名' : ' perfiles activos'}
           </span>
         </div>
 
@@ -260,20 +274,20 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                               : 'text-zinc-700 dark:text-zinc-300'
                           }
                         >
-                          {collab.badgeLabel}
+                          {t(collab.badgeLabel)}
                         </span>
                         {isDeveloper && (
                           <>
                             <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-600">·</span>
-                            <span>Core Team</span>
+                            <span>{t('Core Team')}</span>
                           </>
                         )}
                         <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-600">·</span>
-                        <span className="text-zinc-500">Red SismosMex</span>
+                        <span className="text-zinc-500">{t('Red SismosMex')}</span>
                       </div>
 
                       <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 max-w-2xl leading-relaxed pt-1">
-                        {collab.description}
+                        {t(collab.description)}
                       </p>
                     </div>
                   </div>
@@ -287,7 +301,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-zinc-300 hover:border-zinc-950 bg-white hover:bg-zinc-100 text-zinc-950 dark:border-zinc-700 dark:hover:border-white dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-white font-medium text-xs transition-colors cursor-pointer whitespace-nowrap w-full sm:w-auto group"
                       >
                         <FolderGit2 className="w-4 h-4 text-zinc-600 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white" />
-                        <span>Ver proyectos</span>
+                        <span>{t('Ver proyectos')}</span>
                         <ChevronRight className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
                       </button>
                     )}
@@ -301,7 +315,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-red-200 hover:border-red-400 bg-red-50 hover:bg-red-100 text-red-700 hover:text-red-900 dark:border-red-900/60 dark:hover:border-red-500 dark:bg-red-950/35 dark:hover:bg-red-950/60 dark:text-red-200 dark:hover:text-white font-medium text-xs transition-colors whitespace-nowrap w-full sm:w-auto cursor-pointer"
                       >
                         <Youtube className="w-4 h-4 text-red-600 dark:text-red-500" />
-                        <span>Canal de YouTube</span>
+                        <span>{t('Canal de YouTube')}</span>
                         <ExternalLink className="w-3.5 h-3.5 text-red-500 dark:text-red-400/80" />
                       </a>
                     )}
@@ -316,6 +330,19 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
                       >
                         <Video className="w-4 h-4 text-zinc-950 dark:text-white" />
                         <span>TikTok</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+                      </a>
+                    )}
+
+                    {collab.xUrl && (
+                      <a
+                        id={`btn-x-${collab.id}`}
+                        href={collab.xUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full border border-zinc-300 hover:border-zinc-950 bg-white hover:bg-zinc-100 text-zinc-900 hover:text-black dark:border-zinc-700 dark:hover:border-white dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-100 dark:hover:text-white font-medium text-xs transition-colors whitespace-nowrap w-full sm:w-auto cursor-pointer"
+                      >
+                        <span>X (Twitter)</span>
                         <ExternalLink className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
                       </a>
                     )}
@@ -342,10 +369,10 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
       <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 transition-colors">
         <div className="space-y-1">
           <div className="text-base font-bold text-zinc-950 dark:text-white">
-            Visualiza la red en tiempo real
+            {t('Visualiza la red en tiempo real')}
           </div>
           <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-            Accede directamente al monitor sísmico público interactivo.
+            {t('Accede directamente al monitor sísmico público interactivo.')}
           </div>
         </div>
         <a
@@ -354,7 +381,7 @@ export const CollaboratorsPage: React.FC<CollaboratorsPageProps> = ({ onNavigate
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-bold text-xs transition-colors whitespace-nowrap w-full sm:w-auto shrink-0"
         >
-          <span>Abrir Monitor</span>
+          <span>{t('Abrir Monitor')}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </section>

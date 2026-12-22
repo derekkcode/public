@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import smsmxIcon from '../assets/Smsmx.png';
+import { useLang } from '../i18n';
 import type { AppRoute } from '../App';
 
 interface FooterProps {
@@ -8,6 +9,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const { t } = useLang();
+
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     route: AppRoute
@@ -42,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </a>
 
         <nav
-          aria-label="Enlaces del pie de página"
+          aria-label={t('Enlaces del pie de página')}
           className="flex items-center gap-3 sm:gap-5 flex-wrap justify-center"
         >
           <a
@@ -50,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             onClick={(e) => handleLinkClick(e, '/')}
             className="hover:text-zinc-950 dark:hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
-            Inicio
+            {t('Inicio')}
           </a>
           <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-800">·</span>
           <a
@@ -58,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             onClick={(e) => handleLinkClick(e, '/red-de-estaciones')}
             className="hover:text-zinc-950 dark:hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
-            Red de Estaciones
+            {t('Red de Estaciones')}
           </a>
           <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-800">·</span>
           <a
@@ -66,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             onClick={(e) => handleLinkClick(e, '/creditos')}
             className="hover:text-zinc-950 dark:hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
-            Créditos
+            {t('Créditos')}
           </a>
           <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-800">·</span>
           <a
@@ -74,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             onClick={(e) => handleLinkClick(e, '/colaboradores')}
             className="hover:text-zinc-950 dark:hover:text-white cursor-pointer transition-colors py-1 whitespace-nowrap"
           >
-            Colaboradores
+            {t('Colaboradores')}
           </a>
           <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-800">·</span>
           <a

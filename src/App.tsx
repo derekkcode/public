@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { CreditsPage } from './pages/CreditsPage';
 import { CollaboratorsPage } from './pages/CollaboratorsPage';
+import { useLang } from './i18n';
 
 export type AppRoute = '/' | '/red-de-estaciones' | '/creditos' | '/colaboradores';
 
@@ -34,6 +35,7 @@ export default function App() {
     parseRouteFromPathname(window.location.pathname)
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useLang();
 
   // Sync light (default) / dark mode automatically with browser prefers-color-scheme
   useEffect(() => {
@@ -67,10 +69,12 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update page title and scroll behavior on route change
   useEffect(() => {
-    document.title = ROUTE_TITLES[currentRoute];
+    document.title = t(ROUTE_TITLES[currentRoute]);
+  }, [currentRoute, t]);
 
+  // Update scroll position on route change
+  useEffect(() => {
     if (currentRoute === '/red-de-estaciones') {
       const timer = window.setTimeout(() => {
         const target = document.getElementById('red-de-estaciones');
