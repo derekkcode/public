@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { FeaturedUpdate } from '../components/FeaturedUpdate';
+import { UpdateVideo } from '../components/UpdateVideo';
 import { UPDATES } from '../data/updates';
 import { formatDate, useLang } from '../i18n';
 import type { AppRoute } from '../App';
@@ -87,6 +88,14 @@ export const UpdatesPage: React.FC<UpdatesPageProps> = ({ onNavigate }) => {
                     <li key={change}>{t(change)}</li>
                   ))}
                 </ul>
+                {note.video && (
+                  <div className="max-w-xl rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                    <UpdateVideo video={note.video} />
+                  </div>
+                )}
+                {note.video && (
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">{t('El video es una simulación, no un sismo real.')}</p>
+                )}
               </div>
             </li>
           ))}

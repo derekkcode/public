@@ -71,14 +71,8 @@ export const JA: Record<string, string> = {
   'Versión anterior': '以前のバージョン',
   'Actualizaciones anteriores': 'これまでのアップデート',
   'El video es una simulación, no un sismo real.': '動画はシミュレーションです。実際の地震ではありません。',
-  'Video: así se ven ahora los sismos profundos en el monitor': '動画：モニターでの深発地震の新しい表示',
-  'Sismos profundos: primero la onda P, después la S': '深発地震：まずP波、そのあとにS波',
-  'Cuando un sismo nace muy abajo, sus ondas tardan en llegar a la superficie. Ahora el monitor lo muestra tal como pasa.':
-    '震源が深い地震では、揺れの波が地表に届くまで時間がかかります。その様子を、モニターでそのまま見られるようになりました。',
-  'Primero aparece la onda P, la más rápida.': 'まず、速いP波が表示されます。',
-  'Un anillo se llena mientras la onda S va subiendo. Cuando se completa, la onda S sale a la superficie.':
-    'S波が上がってくる間、リングが満ちていきます。いっぱいになると、S波が地表に出てきます。',
-  'La tarjeta avisa que la intensidad todavía es desconocida.': '震度がまだ不明であることを、カードでお知らせします。',
+  'El sismo del video es una simulación, no un sismo real.': '動画の地震はシミュレーションです。実際の地震ではありません。',
+  'Idioma del video': '動画の言語',
 
   // 01. Plataforma y capacidades
   '01. Plataforma y capacidades': '01. プラットフォームと機能',

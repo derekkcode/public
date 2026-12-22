@@ -1,8 +1,19 @@
 /**
  * Novedades del monitor, de la más reciente a la más antigua.
- * Para agregar una, ponla al inicio de UPDATES y su japonés en src/i18n/ja-novedades.ts.
+ * La más nueva es FEATURED_UPDATE; al llegar otra, pasa al inicio de UPDATES. Su japonés va en src/i18n/ja-novedades.ts.
  * Las versiones con número llevan el mismo texto que el aviso de actualizaciones del monitor.
  */
+export type VideoLang = 'es' | 'en' | 'ja';
+
+export interface UpdateVideoInfo {
+  /** Sin idioma ni extensión: /videos/nombre lee nombre-es.mp4 y su portada nombre-es.jpg */
+  path: string;
+  /** Idiomas de la narración */
+  langs: VideoLang[];
+  /** Descripción para lectores de pantalla */
+  label: string;
+}
+
 export interface UpdateNote {
   /** AAAA-MM-DD; sin fecha en las versiones anteriores al registro de cambios */
   date?: string;
@@ -11,25 +22,46 @@ export interface UpdateNote {
   /** Resumen para la página principal */
   description?: string;
   changes: string[];
+  video?: UpdateVideoInfo;
 }
 
 export const FEATURED_UPDATE = {
-  date: '2026-12-21',
-  title: 'Sismos profundos: primero la onda P, después la S',
+  date: '2026-12-22',
+  title: 'Nueva vista para teléfono y ajustes nuevos',
   description:
-    'Cuando un sismo nace muy abajo, sus ondas tardan en llegar a la superficie. Ahora el monitor lo muestra tal como pasa.',
+    'En el teléfono, el mapa es más grande y las tarjetas van en dos columnas. Los ajustes también son nuevos, en el teléfono y en la computadora.',
   points: [
-    'Primero aparece la onda P, la más rápida.',
-    'Un anillo se llena mientras la onda S va subiendo. Cuando se completa, la onda S sale a la superficie.',
-    'La tarjeta avisa que la intensidad todavía es desconocida.'
+    'Desliza el panel hacia arriba para ver más. Toca la pestaña y vuelve a bajar.',
+    'Cuando hay un sismo, la pestaña Tiempo Real se abre sola.',
+    'La leyenda de colores se abre con un botón y ya no tapa el mapa.',
+    'La velocidad del narrador ya funciona con todas las voces.',
+    'La guía "Cómo usar el monitor" explica cada parte de la pantalla.',
+    'Desde el monitor puedes unirte a la comunidad en Discord y WhatsApp.'
   ],
   video: {
-    es: { src: '/videos/sismos-profundos-es.mp4', poster: '/videos/sismos-profundos-es.jpg' },
-    ja: { src: '/videos/sismos-profundos-ja.mp4', poster: '/videos/sismos-profundos-ja.jpg' }
-  }
+    path: '/videos/vista-telefono',
+    langs: ['es', 'en'],
+    label: 'Video: la nueva vista para teléfono y los ajustes nuevos'
+  } as UpdateVideoInfo
 };
 
 export const UPDATES: UpdateNote[] = [
+  {
+    date: '2026-12-21',
+    title: 'Sismos profundos: primero la onda P, después la S',
+    description:
+      'Cuando un sismo nace muy abajo, sus ondas tardan en llegar a la superficie. Ahora el monitor lo muestra tal como pasa.',
+    changes: [
+      'Primero aparece la onda P, la más rápida.',
+      'Un anillo se llena mientras la onda S va subiendo. Cuando se completa, la onda S sale a la superficie.',
+      'La tarjeta avisa que la intensidad todavía es desconocida.'
+    ],
+    video: {
+      path: '/videos/sismos-profundos',
+      langs: ['es', 'ja'],
+      label: 'Video: así se ven ahora los sismos profundos en el monitor'
+    }
+  },
   {
     date: '2026-12-20',
     title: 'Mensajes informativos y varias simulaciones',

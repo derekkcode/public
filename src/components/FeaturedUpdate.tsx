@@ -1,30 +1,17 @@
 import React from 'react';
 import { Check, ExternalLink } from 'lucide-react';
+import { UpdateVideo } from './UpdateVideo';
 import { FEATURED_UPDATE } from '../data/updates';
 import { formatDate, useLang } from '../i18n';
 
 /** Actualización más reciente, con su video */
 export const FeaturedUpdate: React.FC = () => {
   const { lang, t } = useLang();
-  const video = FEATURED_UPDATE.video[lang];
 
   return (
     <article className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-colors">
       <div className="lg:col-span-7 bg-black flex items-center">
-        {/* key: al cambiar de idioma se carga el otro video */}
-        <video
-          key={video.src}
-          controls
-          playsInline
-          preload="none"
-          poster={video.poster}
-          width={1920}
-          height={1080}
-          aria-label={t('Video: así se ven ahora los sismos profundos en el monitor')}
-          className="w-full h-auto aspect-video"
-        >
-          <source src={video.src} type="video/mp4" />
-        </video>
+        <UpdateVideo video={FEATURED_UPDATE.video} />
       </div>
 
       <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
@@ -55,7 +42,7 @@ export const FeaturedUpdate: React.FC = () => {
 
         <div className="pt-4 border-t border-zinc-200 dark:border-zinc-900 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-zinc-600 dark:text-zinc-400">
-            {t('El video es una simulación, no un sismo real.')}
+            {t('El sismo del video es una simulación, no un sismo real.')}
           </span>
           <a
             href="https://m.sismosmex.com/"

@@ -1,5 +1,35 @@
 /** Japonés de src/data/updates.ts. Las versiones con número usan la traducción que ya trae el monitor. */
 export const JA_UPDATES: Record<string, string> = {
+  'Nueva vista para teléfono y ajustes nuevos':
+    'スマートフォン向けの新しい画面と、新しい設定',
+  'En el teléfono, el mapa es más grande y las tarjetas van en dos columnas. Los ajustes también son nuevos, en el teléfono y en la computadora.':
+    'スマートフォンでは地図が大きくなり、カードが2列に並びます。設定も、スマートフォンとパソコンの両方で新しくなりました。',
+  'Desliza el panel hacia arriba para ver más. Toca la pestaña y vuelve a bajar.':
+    'パネルを上にスワイプすると続きが見られます。タブをタップすると、元の位置に戻ります。',
+  'Cuando hay un sismo, la pestaña Tiempo Real se abre sola.':
+    '地震が起きると、「リアルタイム」タブが自動で開きます。',
+  'La leyenda de colores se abre con un botón y ya no tapa el mapa.':
+    '色の凡例はボタンで開くようになり、地図を隠さなくなりました。',
+  'La velocidad del narrador ya funciona con todas las voces.':
+    'ナレーターの速度設定が、すべての声で効くようになりました。',
+  'La guía "Cómo usar el monitor" explica cada parte de la pantalla.':
+    'ガイド「画面の見方」で、画面の各部分を説明します。',
+  'Desde el monitor puedes unirte a la comunidad en Discord y WhatsApp.':
+    'モニターから、DiscordとWhatsAppのコミュニティに参加できます。',
+  'Video: la nueva vista para teléfono y los ajustes nuevos':
+    '動画：スマートフォン向けの新しい画面と、新しい設定',
+  'Sismos profundos: primero la onda P, después la S':
+    '深発地震：まずP波、そのあとにS波',
+  'Cuando un sismo nace muy abajo, sus ondas tardan en llegar a la superficie. Ahora el monitor lo muestra tal como pasa.':
+    '震源が深い地震では、揺れの波が地表に届くまで時間がかかります。その様子を、モニターでそのまま見られるようになりました。',
+  'Primero aparece la onda P, la más rápida.':
+    'まず、速いP波が表示されます。',
+  'Un anillo se llena mientras la onda S va subiendo. Cuando se completa, la onda S sale a la superficie.':
+    'S波が上がってくる間、リングが満ちていきます。いっぱいになると、S波が地表に出てきます。',
+  'La tarjeta avisa que la intensidad todavía es desconocida.':
+    '震度がまだ不明であることを、カードでお知らせします。',
+  'Video: así se ven ahora los sismos profundos en el monitor':
+    '動画：モニターでの深発地震の新しい表示',
   'Mensajes informativos y varias simulaciones':
     'お知らせメッセージと複数のシミュレーション',
   'Los avisos del monitor salen debajo del reloj y los lee el narrador. También se pueden ver varias simulaciones a la vez.':
