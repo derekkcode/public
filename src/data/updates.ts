@@ -39,7 +39,7 @@ export const FEATURED_UPDATE = {
     'Cuando hay un sismo, el monitor avisa como siempre.'
   ],
   video: {
-    path: '/videos/mapa-nuevo',
+    path: '/videos/nuevo-mapa',
     langs: ['es', 'ja'],
     label: 'Video: el nuevo diseño de mapa y la opción "Ignorar sacudidas sin reportes"'
   } as UpdateVideoInfo
