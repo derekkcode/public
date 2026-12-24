@@ -1,5 +1,23 @@
 /** Japonés de src/data/updates.ts. Las versiones con número usan la traducción que ya trae el monitor. */
 export const JA_UPDATES: Record<string, string> = {
+  'Nuevo diseño de mapa y menos avisos por ruido':
+    '新しい地図デザインと、ノイズによるお知らせの削減',
+  'El mapa muestra el relieve del fondo del mar y los distritos de cada estado. Y con la opción nueva "Ignorar sacudidas sin reportes", las alertas se reservan para eventos reales.':
+    '地図に、海底の地形と各州の中の地区が表示されるようになりました。新しい設定「地震情報のない揺れを無視」により、お知らせは実際の地震のときだけになります。',
+  'Los estados van con línea gruesa y los distritos con línea delgada.':
+    '州の境界は太い線、地区の境界は細い線で表示します。',
+  'Si prefieres el mapa anterior, activa "Mapa clásico" en Ajustes.':
+    '以前の地図のほうがよければ、設定で「クラシックマップ」をオンにしてください。',
+  '"Ignorar sacudidas sin reportes" viene activada por defecto y se puede apagar en Ajustes.':
+    '「地震情報のない揺れを無視」は最初からオンになっていて、設定でオフにできます。',
+  'Si una estación se sacude sin reporte sísmico, el panel no se abre solo, el mapa no se mueve y el narrador no habla.':
+    '地震情報がないまま観測点が揺れても、パネルは自動で開かず、地図は動かず、ナレーターも話しません。',
+  'El punto de esa estación sí cambia de color en el mapa.':
+    'その観測点の色は、地図上で変わります。',
+  'Cuando hay un sismo, el monitor avisa como siempre.':
+    '地震が起きたときは、これまでどおりお知らせします。',
+  'Video: el nuevo diseño de mapa y la opción "Ignorar sacudidas sin reportes"':
+    '動画：新しい地図デザインと「地震情報のない揺れを無視」',
   'Nueva vista para teléfono y ajustes nuevos':
     'スマートフォン向けの新しい画面と、新しい設定',
   'En el teléfono, el mapa es más grande y las tarjetas van en dos columnas. Los ajustes también son nuevos, en el teléfono y en la computadora.':

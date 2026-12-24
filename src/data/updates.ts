@@ -26,26 +26,45 @@ export interface UpdateNote {
 }
 
 export const FEATURED_UPDATE = {
-  date: '2026-12-22',
-  title: 'Nueva vista para teléfono y ajustes nuevos',
+  date: '2026-12-23',
+  title: 'Nuevo diseño de mapa y menos avisos por ruido',
   description:
-    'En el teléfono, el mapa es más grande y las tarjetas van en dos columnas. Los ajustes también son nuevos, en el teléfono y en la computadora.',
+    'El mapa muestra el relieve del fondo del mar y los distritos de cada estado. Y con la opción nueva "Ignorar sacudidas sin reportes", las alertas se reservan para eventos reales.',
   points: [
-    'Desliza el panel hacia arriba para ver más. Toca la pestaña y vuelve a bajar.',
-    'Cuando hay un sismo, la pestaña Tiempo Real se abre sola.',
-    'La leyenda de colores se abre con un botón y ya no tapa el mapa.',
-    'La velocidad del narrador ya funciona con todas las voces.',
-    'La guía "Cómo usar el monitor" explica cada parte de la pantalla.',
-    'Desde el monitor puedes unirte a la comunidad en Discord y WhatsApp.'
+    'Los estados van con línea gruesa y los distritos con línea delgada.',
+    'Si prefieres el mapa anterior, activa "Mapa clásico" en Ajustes.',
+    '"Ignorar sacudidas sin reportes" viene activada por defecto y se puede apagar en Ajustes.',
+    'Si una estación se sacude sin reporte sísmico, el panel no se abre solo, el mapa no se mueve y el narrador no habla.',
+    'El punto de esa estación sí cambia de color en el mapa.',
+    'Cuando hay un sismo, el monitor avisa como siempre.'
   ],
   video: {
-    path: '/videos/vista-telefono',
-    langs: ['es', 'en', 'ja'],
-    label: 'Video: la nueva vista para teléfono y los ajustes nuevos'
+    path: '/videos/mapa-nuevo',
+    langs: ['es', 'ja'],
+    label: 'Video: el nuevo diseño de mapa y la opción "Ignorar sacudidas sin reportes"'
   } as UpdateVideoInfo
 };
 
 export const UPDATES: UpdateNote[] = [
+  {
+    date: '2026-12-22',
+    title: 'Nueva vista para teléfono y ajustes nuevos',
+    description:
+      'En el teléfono, el mapa es más grande y las tarjetas van en dos columnas. Los ajustes también son nuevos, en el teléfono y en la computadora.',
+    changes: [
+      'Desliza el panel hacia arriba para ver más. Toca la pestaña y vuelve a bajar.',
+      'Cuando hay un sismo, la pestaña Tiempo Real se abre sola.',
+      'La leyenda de colores se abre con un botón y ya no tapa el mapa.',
+      'La velocidad del narrador ya funciona con todas las voces.',
+      'La guía "Cómo usar el monitor" explica cada parte de la pantalla.',
+      'Desde el monitor puedes unirte a la comunidad en Discord y WhatsApp.'
+    ],
+    video: {
+      path: '/videos/vista-telefono',
+      langs: ['es', 'en', 'ja'],
+      label: 'Video: la nueva vista para teléfono y los ajustes nuevos'
+    }
+  },
   {
     date: '2026-12-21',
     title: 'Sismos profundos: primero la onda P, después la S',
