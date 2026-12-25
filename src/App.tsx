@@ -6,13 +6,18 @@ import { HomePage } from './pages/HomePage';
 import { UpdatesPage } from './pages/UpdatesPage';
 import { CreditsPage } from './pages/CreditsPage';
 import { CollaboratorsPage } from './pages/CollaboratorsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { useLang } from './i18n';
 
-export type AppRoute = '/' | '/novedades' | '/red-de-estaciones' | '/creditos' | '/colaboradores';
+/** '/404' es cualquier dirección que no existe */
+export type AppRoute = '/' | '/novedades' | '/red-de-estaciones' | '/creditos' | '/colaboradores' | '/404';
 
 function parseRouteFromPathname(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
   switch (normalized) {
+    case '/':
+    case '/index.html':
+      return '/';
     case '/red-de-estaciones':
       return '/red-de-estaciones';
     case '/novedades':
@@ -22,7 +27,7 @@ function parseRouteFromPathname(pathname: string): AppRoute {
     case '/colaboradores':
       return '/colaboradores';
     default:
-      return '/';
+      return '/404';
   }
 }
 
@@ -31,7 +36,8 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
   '/red-de-estaciones': 'Red de Estaciones · SismosMex',
   '/novedades': 'Novedades · SismosMex',
   '/creditos': 'Créditos · SismosMex',
-  '/colaboradores': 'Colaboradores · SismosMex'
+  '/colaboradores': 'Colaboradores · SismosMex',
+  '/404': 'Página no encontrada · SismosMex'
 };
 
 export default function App() {
@@ -137,6 +143,7 @@ export default function App() {
         {currentRoute === '/novedades' && <UpdatesPage onNavigate={handleNavigate} />}
         {currentRoute === '/creditos' && <CreditsPage onNavigate={handleNavigate} />}
         {currentRoute === '/colaboradores' && <CollaboratorsPage onNavigate={handleNavigate} />}
+        {currentRoute === '/404' && <NotFoundPage onNavigate={handleNavigate} />}
       </main>
 
       <Footer onNavigate={handleNavigate} />

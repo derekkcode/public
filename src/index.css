@@ -72,3 +72,21 @@ html[lang='ja'] .font-mono {
 .dark .surface-dot-matrix {
   background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
 }
+
+/* Página 404: la línea se dibuja sola, de izquierda a derecha, como en un sismógrafo */
+.trace-404 path[pathLength] {
+  stroke-dasharray: 1.01 2;
+  animation: trace-404 linear backwards;
+}
+
+@keyframes trace-404 {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-404 path[pathLength] {
+    animation: none;
+  }
+}

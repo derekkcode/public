@@ -1,7 +1,7 @@
 /**
  * Textos en japonés. La clave es el texto en español tal como aparece en la página.
  * Página principal traducida por ゆーと (https://x.com/m4qk9_yuchan).
- * Falta que revise: notas de actualización, detalles de las tarjetas 02 a 04, Créditos y Colaboradores.
+ * Falta que revise: notas de actualización, detalles de las tarjetas 02 a 04, Créditos, Colaboradores y la página 404.
  *
  * "Intensidad" es la escala Mercalli (MMI), distinta de la escala japonesa: se escribe 強度, no 震度.
  * En las notas de actualización sí se usa 震度, porque el monitor en japonés muestra la escala Shindo.
@@ -33,8 +33,14 @@ export const JA: Record<string, string> = {
   'Red de Estaciones · SismosMex': '観測点ネットワーク・SismosMex',
   'Créditos · SismosMex': 'クレジット・SismosMex',
   'Colaboradores · SismosMex': '協力者・SismosMex',
+  'Página no encontrada · SismosMex': 'ページが見つかりません・SismosMex',
   'Dualghost-Projects: monitoreo sísmico público en tiempo real con la red de estaciones Raspberry Shake y SSN.':
     'Dualghost-Projects：Raspberry Shake の観測点ネットワークと SSN による、公開リアルタイム地震モニタリング。',
+
+  // Dirección que no existe (404)
+  'Esta página no existe': 'ページが見つかりません',
+  'Ninguna estación la detecta. Revisa que la dirección esté bien escrita o vuelve al inicio.':
+    'どの観測点でも、このページを検知できませんでした。URLが正しいかご確認いただくか、ホームにお戻りください。',
 
   // Portada (\u200b marca dónde se puede partir el título en pantallas angostas)
   'Mapa sísmico en tiempo real de México en SismosMex': 'SismosMex のメキシコのリアルタイム地震マップ',
